@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест: 47 квартир, 2-4 прибора/кв.</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #569cd6;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+        .section {
+            background: #252526;
+            border: 1px solid #3c3c3c;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .section-title {
+            color: #4ec9b0;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #333;
+        }
+        .row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #9cdcfe;
+        }
+        .value {
+            color: #ce9178;
+            font-weight: bold;
+        }
+        .highlight {
+            background: #264f78;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .success {
+            color: #4ec9b0;
+        }
+        .result-box {
+            background: #0e639c;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+        .result-box .row {
+            border-bottom-color: #1177bb;
+        }
+        .result-box .label {
+            color: #fff;
+        }
+        .result-box .value {
+            color: #ffd700;
+        }
+        #output {
+            white-space: pre-wrap;
+            font-size: 13px;
+        }
+        .console-log {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 12px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .console-log-title {
+            color: #808080;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест расчёта радиаторов</h1>
+
+    <div class="section">
+        <div class="section-title">ВХОДНЫЕ ДАННЫЕ</div>
+        <div class="row">
+            <span class="label">Q корпуса:</span>
+            <span class="value">130 000 Вт (130 кВт)</span>
+        </div>
+        <div class="row">
+            <span class="label">Количество квартир:</span>
+            <span class="value">47</span>
+        </div>
+        <div class="row">
+            <span class="label">Приборов на квартиру:</span>
+            <span class="value">2-4 (целевой диапазон 94-188 шт.)</span>
+        </div>
+        <div class="row">
+            <span class="label">Температурный график:</span>
+            <span class="value">85/60/20 °C</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">ПРОМЕЖУТОЧНЫЕ ЗНАЧЕНИЯ</div>
+        <div id="intermediate"></div>
+    </div>
+
+    <div class="result-box">
+        <div class="section-title" style="color: #ffd700;">РЕЗУЛЬТАТ ПОДБОРА</div>
+        <div id="result"></div>
+    </div>
+
+    <div class="console-log">
+        <div class="console-log-title">Console output:</div>
+        <div id="console-output"></div>
+    </div>
+
+    <!-- Подключаем модуль расчёта -->
+    <script src="heating-calc.js"></script>
+
+    <script>
+        // Перехватываем console.log для отображения на странице
+        const consoleOutput = document.getElementById('console-output');
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            const line = document.createElement('div');
+            line.textContent = args.map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(' ');
+            consoleOutput.appendChild(line);
+        };
+
+        // === ПАРАМЕТРЫ ТЕСТА ===
+        // Корпус 47 квартир, целевой диапазон: 2-4 прибора/кв. = 94-188 шт.
+        // Жёсткие ограничения: N_MIN_RADS = 90, N_MAX_RADS = 200
+        const Q_section = 130000;    // Q корпуса, Вт
+        const flatsTotal = 47;       // Количество квартир
+        const radiatorsPerFlat = 2;  // Приборов на квартиру (базовое значение)
+
+        // ΔT системы (85/60/20)
+        const deltaT = calculateDeltaT(85, 60, 20);
+
+        console.log('========== ЗАПУСК ТЕСТА ==========');
+        console.log('Q корпуса:', Q_section, 'Вт');
+        console.log('Квартир:', flatsTotal);
+        console.log('Приборов/кв.:', radiatorsPerFlat);
+        console.log('ΔT системы:', deltaT.toFixed(1), 'K');
+        console.log('');
+
+        // === ВЫЗОВ ФУНКЦИИ ПОДБОРА ===
+        const result = calculateSectionRadiatorsByFlats(Q_section, flatsTotal, deltaT, radiatorsPerFlat);
+
+        // === ОТОБРАЖЕНИЕ ПРОМЕЖУТОЧНЫХ ЗНАЧЕНИЙ ===
+        const intermediateEl = document.getElementById('intermediate');
+
+        // Вычисляем промежуточные значения вручную для отображения
+        const flats = Math.max(1, Math.floor(flatsTotal) || 1);
+        const nRads = Math.max(1, Math.round(flats * radiatorsPerFlat));
+        const Q_per_flat = Q_section / flats;
+        const Q_per_rad = Q_section / nRads;
+
+        intermediateEl.innerHTML = `
+            <div class="row">
+                <span class="label">flats (квартир):</span>
+                <span class="value highlight">${flats}</span>
+            </div>
+            <div class="row">
+                <span class="label">radiatorsCount (всего приборов):</span>
+                <span class="value highlight">${nRads}</span>
+            </div>
+            <div class="row">
+                <span class="label">Q_per_flat (на квартиру):</span>
+                <span class="value highlight">${Math.round(Q_per_flat)} Вт</span>
+            </div>
+            <div class="row">
+                <span class="label">Q_per_radiator (на прибор):</span>
+                <span class="value highlight">${Math.round(Q_per_rad)} Вт</span>
+            </div>
+            <div class="row">
+                <span class="label">P_selected (мощность подобранного):</span>
+                <span class="value highlight">${result.radiatorConfig ? result.radiatorConfig.power : '—'} Вт</span>
+            </div>
+            <div class="row">
+                <span class="label">Q_fact_total (факт. мощность всех):</span>
+                <span class="value highlight">${result.Q_fact_total || 0} Вт</span>
+            </div>
+        `;
+
+        // === ОТОБРАЖЕНИЕ РЕЗУЛЬТАТА ===
+        const resultEl = document.getElementById('result');
+
+        if (result.success) {
+            const reserve = result.powerReserve;
+            resultEl.innerHTML = `
+                <div class="row">
+                    <span class="label">Статус:</span>
+                    <span class="value success">✓ Успешно</span>
+                </div>
+                <div class="row">
+                    <span class="label">Типовой радиатор:</span>
+                    <span class="value">${result.radiatorConfig.fullLabel}</span>
+                </div>
+                <div class="row">
+                    <span class="label">Мощность одного радиатора:</span>
+                    <span class="value">${result.radiatorConfig.power} Вт</span>
+                </div>
+                <div class="row">
+                    <span class="label">Количество радиаторов:</span>
+                    <span class="value">${result.radiatorsCount} шт.</span>
+                </div>
+                <div class="row">
+                    <span class="label">Q требуемая:</span>
+                    <span class="value">${result.Q_required.toLocaleString()} Вт</span>
+                </div>
+                <div class="row">
+                    <span class="label">Q фактическая:</span>
+                    <span class="value">${result.Q_fact_total.toLocaleString()} Вт</span>
+                </div>
+                <div class="row">
+                    <span class="label">Запас мощности:</span>
+                    <span class="value">+${reserve}%</span>
+                </div>
+            `;
+        } else {
+            resultEl.innerHTML = `
+                <div class="row">
+                    <span class="label">Статус:</span>
+                    <span class="value" style="color: #f44;">✗ Ошибка</span>
+                </div>
+                <div class="row">
+                    <span class="label">Причина:</span>
+                    <span class="value">${result.error || 'Неизвестная ошибка'}</span>
+                </div>
+            `;
+        }
+
+        console.log('');
+        console.log('========== ТЕСТ ЗАВЕРШЁН ==========');
+    </script>
+</body>
+</html>

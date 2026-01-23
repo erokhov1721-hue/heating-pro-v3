@@ -25,7 +25,8 @@ const Store = {
             t_return: 60,
             t_room: 20,
             radiatorType: 22,
-            radiatorHeight: 500
+            radiatorHeight: 500,
+            radiatorLength: 'auto'  // 'auto' или конкретная длина в мм
         },
         climateParams: {
             t_outside: -26,
@@ -216,6 +217,7 @@ const UI = {
             t_room: document.getElementById('t_room'),
             radiatorType: document.getElementById('radiatorType'),
             radiatorHeight: document.getElementById('radiatorHeight'),
+            radiatorLength: document.getElementById('radiatorLength'),
 
             // Площади ограждающих конструкций (общий блок)
             S_facade_total: document.getElementById('S_facade_total'),
@@ -501,7 +503,7 @@ const UI = {
                     <tr>
                         <th>Секция</th>
                         <th class="qty-col">Q требуемая</th>
-                        <th>Типовой радиатор${modeLabel}</th>
+                        <th>Радиаторы${modeLabel}</th>
                         ${headerExtra}
                         <th class="qty-col">Всего шт.</th>
                         <th class="qty-col">Q факт.</th>
@@ -522,16 +524,85 @@ const UI = {
 
                         const rad = s.radiators.devices[0];
                         const isAutoByFlats = s.radiators.autoByFlats;
+                        const isMultiType = s.radiators.isMultiType;
                         const warning = rad.needsSplit ? `<br><small class="split-badge">🔀 ${rad.warning}</small>` : '';
 
                         // Формируем описание радиатора
                         let radiatorLabel;
-                        if (isAutoByFlats) {
+                        let multiTypeDetails = '';
+
+                        if (isMultiType && s.radiators.radiatorConfigs) {
+                            // Мульти-типовый подбор — показываем сводку и детализацию
+                            const configs = s.radiators.radiatorConfigs;
+                            const typesCount = configs.length;
+                            const totalCount = s.radiators.summary.totalDevices;
+
+                            // Сводка в основной ячейке
+                            const radPerFlat = (totalCount / s.apartments).toFixed(2);
+                            radiatorLabel = `<strong>${typesCount} типоразмеров</strong><br><small>Всего ${totalCount} шт. (${radPerFlat} рад/кв.) | Разбиение эталона</small>`;
+
+                            // Детализация по типам — таблица
+                            const sortedConfigs = configs.sort((a, b) => b.count - a.count);
+                            const detailsRows = sortedConfigs
+                                .map(c => {
+                                    const totalPower = c.power * c.count;
+                                    return `<tr>
+                                        <td style="padding:2px 6px;"><strong>${c.type}</strong></td>
+                                        <td style="padding:2px 6px;">${c.height}×${c.length}</td>
+                                        <td style="padding:2px 6px;text-align:right;">${c.count}</td>
+                                        <td style="padding:2px 6px;text-align:right;">${c.power}</td>
+                                        <td style="padding:2px 6px;text-align:right;">${totalPower.toLocaleString()}</td>
+                                    </tr>`;
+                                }).join('');
+
+                            // Итоговая строка
+                            const totalPowerSum = s.radiators.summary.totalPowerW;
+                            const footerRow = `<tr style="background:#d0e8d0;font-weight:bold;">
+                                <td colspan="2" style="padding:4px 6px;">ИТОГО</td>
+                                <td style="padding:4px 6px;text-align:right;">${totalCount}</td>
+                                <td style="padding:4px 6px;text-align:right;">—</td>
+                                <td style="padding:4px 6px;text-align:right;">${totalPowerSum.toLocaleString()}</td>
+                            </tr>`;
+
+                            multiTypeDetails = `
+                                <tr class="multi-type-details" style="background:#f5f5f5;">
+                                    <td colspan="${hasAutoByFlats ? 7 : 5}" style="padding:8px;">
+                                        <details>
+                                            <summary style="cursor:pointer;font-weight:500;">📋 Состав подобранных радиаторов (${typesCount} типов, ${radPerFlat} рад/кв.)</summary>
+                                            <table style="margin-top:8px;font-size:12px;border-collapse:collapse;width:100%;max-width:500px;">
+                                                <thead>
+                                                    <tr style="background:#e0e0e0;">
+                                                        <th style="padding:4px 6px;text-align:left;">Тип</th>
+                                                        <th style="padding:4px 6px;text-align:left;">Размер</th>
+                                                        <th style="padding:4px 6px;text-align:right;">Кол-во</th>
+                                                        <th style="padding:4px 6px;text-align:right;">Q, Вт</th>
+                                                        <th style="padding:4px 6px;text-align:right;">Q сумм.</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    ${detailsRows}
+                                                </tbody>
+                                                <tfoot>
+                                                    ${footerRow}
+                                                </tfoot>
+                                            </table>
+                                        </details>
+                                    </td>
+                                </tr>
+                            `;
+                        } else if (isAutoByFlats) {
                             radiatorLabel = `<strong>Тип ${rad.type}</strong>, H=${rad.height}, L=${rad.lengthMM} мм<br><small>P≈${rad.actualPowerW} Вт</small>`;
                         } else if (s.radiators.autoMode) {
                             radiatorLabel = `<strong>Тип ${rad.type}</strong>, H=${rad.height}, L=${rad.lengthMM} мм`;
                         } else {
-                            radiatorLabel = rad.label;
+                            // Ручной режим: показываем label, индикатор фиксированной длины и рад/кв.
+                            const fixedBadge = rad.isFixedLength ? ' <span style="color: #28a745; font-size: 10px; font-weight: bold;">[фикс.]</span>' : '';
+                            const radPerFlat = s.radiators.flatsConstraint?.radiatorsPerFlat || (s.radiators.summary.totalDevices / s.apartments);
+                            const radPerFlatFormatted = radPerFlat.toFixed(2);
+                            const constrainedBadge = s.radiators.flatsConstraint?.constrainedByFlats
+                                ? ' <span style="color: #ff9800; font-size: 10px;" title="Количество увеличено для соблюдения минимума 3.0 рад/кв.">⚠️</span>'
+                                : '';
+                            radiatorLabel = rad.label + fixedBadge + `<br><small>${radPerFlatFormatted} рад/кв.${constrainedBadge}</small>`;
                         }
 
                         // Дополнительные колонки для режима по квартирам
@@ -548,7 +619,9 @@ const UI = {
                         }
 
                         // Расчёт запаса мощности
-                        const powerReserve = isAutoByFlats ? s.radiators.powerReserve : rad.powerReserve;
+                        const powerReserve = isMultiType || isAutoByFlats
+                            ? s.radiators.powerReserve
+                            : rad.powerReserve;
 
                         return `
                             <tr>
@@ -562,6 +635,7 @@ const UI = {
                                 <td class="qty-col"><strong>${s.radiators.summary.totalDevices}</strong> шт.</td>
                                 <td class="qty-col">${s.radiators.summary.totalPowerW.toLocaleString()} Вт<br><small>(+${powerReserve}%)</small></td>
                             </tr>
+                            ${multiTypeDetails}
                         `;
                     }).join('')}
                 </tbody>
@@ -576,10 +650,17 @@ const UI = {
         `;
 
         // Информация об авто-подборе
-        if (hasAutoByFlats) {
+        // Проверяем, есть ли мульти-типовый подбор
+        const hasMultiType = results.sections.some(s => s.radiators?.isMultiType);
+
+        if (hasAutoByFlats || hasMultiType) {
+            const multiTypeInfo = hasMultiType
+                ? `<strong>Режим "Разбиение эталона":</strong> мощность секции распределена на 2.5–3.0 радиатора/кв. с использованием 10+ типоразмеров Prado Universal. Это обеспечивает реалистичный тендерный вид при сохранении суммарной мощности. Нажмите "📋 Состав подобранных радиаторов" для детализации.`
+                : `Мощность секции разделена на <strong>${RADIATORS_PER_FLAT} прибора на квартиру</strong>. Для каждой секции подобран типовой радиатор нормального размера.`;
+
             html += `
                 <div class="auto-mode-info" style="margin-top: 16px; padding: 12px; background: #e8f5e9; border-radius: 6px; border-left: 4px solid #4caf50;">
-                    <p style="margin: 0;"><strong>Тендерный подбор:</strong> мощность секции разделена на <strong>${RADIATORS_PER_FLAT} прибора на квартиру</strong>. Для каждой секции подобран типовой радиатор нормального размера.</p>
+                    <p style="margin: 0;">${multiTypeInfo}</p>
                 </div>
             `;
         } else if (hasAutoMode) {
@@ -612,28 +693,37 @@ const UI = {
     renderRadiatorStatsSummary(results) {
         if (!results || !results.sections) return '';
 
-        // Собираем все радиаторы
+        // Собираем все радиаторы из секций
         const allRadiators = [];
-        let totalPower = 0;
-        let totalCount = 0;
-
         for (const section of results.sections) {
             if (section.radiators && section.radiators.devices) {
-                for (const rad of section.radiators.devices) {
-                    const count = rad.splitCount || rad.count || 1;
-                    const power = rad.power || rad.totalPower || 0;
-                    totalCount += count;
-                    totalPower += power * count;
-                }
+                allRadiators.push(...section.radiators.devices);
             }
         }
 
-        const avgPower = totalCount > 0 ? Math.round(totalPower / totalCount) : 0;
+        // Считаем количество квартир
+        const totalFlats = results.sections.reduce((sum, s) => sum + (s.apartments || 0), 0);
+
+        // Используем универсальную функцию статистики
+        const stats = calculateRadiatorsStats(allRadiators, totalFlats);
+        const { totalPowerW: totalPower, totalDevices: totalCount, avgPowerW: avgPower, radiatorsPerFlat } = stats;
+
+        // Расчётные теплопотери
+        const Q_required = results.Q_total_rounded || results.totalPowerW || 0;
+        const powerReserve = calculateDeltaPercent(Q_required, totalPower);
+
+        // Цвета для индикации качества (целевые 3 рад/кв., коридор 2.5–3.5)
+        const powerColor = Math.abs(powerReserve) <= 15 ? '#4caf50' : '#ff9800';
+        const TARGET_RADS = 3;
+        const deviationFromTarget = Math.abs(radiatorsPerFlat - TARGET_RADS);
+        // Зелёный: близко к 3, жёлтый: в коридоре 2.5–3.5, оранжевый: за пределами
+        const radsPerFlatColor = deviationFromTarget <= 0.1 ? '#4caf50' :
+                                 (radiatorsPerFlat >= 2.5 && radiatorsPerFlat <= 3.5) ? '#8bc34a' : '#ff9800';
 
         let html = `
             <div class="radiator-stats-summary" style="margin-top: 20px; padding: 16px; background: #f5f5f5; border-radius: 8px;">
                 <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #333;">Статистика по радиаторам</h4>
-                <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
                     <div class="stat-item">
                         <span class="stat-label" style="font-size: 12px; color: #666;">Суммарная мощность Q<sub>total</sub>:</span>
                         <span class="stat-value" style="font-weight: 600; font-size: 14px;">${totalPower.toLocaleString()} Вт</span>
@@ -646,6 +736,16 @@ const UI = {
                         <span class="stat-label" style="font-size: 12px; color: #666;">Средняя мощность Q<sub>avg</sub>:</span>
                         <span class="stat-value" style="font-weight: 600; font-size: 14px;">${avgPower.toLocaleString()} Вт/прибор</span>
                     </div>
+                    <div class="stat-item">
+                        <span class="stat-label" style="font-size: 12px; color: #666;">Запас мощности:</span>
+                        <span class="stat-value" style="font-weight: 600; font-size: 14px; color: ${powerColor};">${powerReserve >= 0 ? '+' : ''}${powerReserve}%</span>
+                    </div>
+                    ${totalFlats > 0 ? `
+                    <div class="stat-item">
+                        <span class="stat-label" style="font-size: 12px; color: #666;">Радиаторов на кв. (цель: 3):</span>
+                        <span class="stat-value" style="font-weight: 600; font-size: 14px; color: ${radsPerFlatColor};">${radiatorsPerFlat} шт./кв.</span>
+                    </div>
+                    ` : ''}
                 </div>
             </div>
         `;
@@ -658,21 +758,28 @@ const UI = {
         const container = this.elements.costOptimizationResults;
         if (!container) return;
 
-        // === ЭТАЛОННЫЕ ЗНАЧЕНИЯ СТАДИИ Р (константы для текущего объекта) ===
-        const STAGE_R = {
-            devices: 142,
-            powerW: 161399,
-            cost: 2097348,
-            label: 'Стадия Р (эталон)'
+        // === ДИНАМИЧЕСКИЕ ДАННЫЕ ИЗ ТЕКУЩЕГО РАСЧЁТА ===
+        // Вместо жёстких констант используем данные из results
+        const Q_required = results.Q_total_rounded || results.totalPowerW || 0;
+        const totalFlats = results.sections?.reduce((sum, s) => sum + (s.apartments || 0), 0) || 1;
+
+        // Текущий подбор (из results) - это и есть "Подбор П"
+        const CURRENT_SELECTION = {
+            devices: results.totalDevices || 0,
+            powerW: results.totalPowerW || 0,
+            cost: results.totalCost || 0,
+            label: 'Текущий подбор'
         };
 
-        // === ТЕКУЩИЙ ПОДБОР П (константы для сравнения) ===
-        const STAGE_P_CURRENT = {
-            devices: 444,
-            powerW: 160728,
-            cost: 2842488,
-            label: 'Текущий подбор П'
-        };
+        // Референс стадии Р (если есть в проекте, иначе null)
+        // Можно задать через Store.getCurrentProject().stageR
+        const projectStageR = Store.getCurrentProject()?.stageR || null;
+        const STAGE_R = projectStageR ? {
+            devices: projectStageR.devices,
+            powerW: projectStageR.powerW,
+            cost: projectStageR.cost,
+            label: 'Стадия Р (эталон)'
+        } : null;
 
         if (!results || !results.sections || results.sections.length === 0) {
             container.innerHTML = `
@@ -721,66 +828,114 @@ const UI = {
         const formatPower = (num) => num.toLocaleString('ru-RU') + ' Вт';
         const formatPercent = (num) => (num >= 0 ? '+' : '') + num.toFixed(1) + '%';
 
-        // === РАСЧЁТ ПОКАЗАТЕЛЕЙ ===
-        // Экономия относительно текущего П
-        const savingRub = STAGE_P_CURRENT.cost - alternative.totalCost;
-        const savingPercent = (savingRub / STAGE_P_CURRENT.cost) * 100;
+        // === РАСЧЁТ УНИВЕРСАЛЬНЫХ ПОКАЗАТЕЛЕЙ ===
+        // Используем динамические данные, а не жёсткие константы
 
-        // Отклонение по мощности относительно стадии Р
-        const dQPercent = ((alternative.totalPowerW - STAGE_R.powerW) / STAGE_R.powerW) * 100;
+        // Запас мощности относительно расчётных теплопотерь
+        const currentPowerReserve = calculateDeltaPercent(Q_required, CURRENT_SELECTION.powerW);
+        const altPowerReserve = calculateDeltaPercent(Q_required, alternative.totalPowerW);
 
-        // Отклонение по стоимости от стадии Р
-        const costDiffFromR = alternative.totalCost - STAGE_R.cost;
-        const costDiffFromRPercent = (costDiffFromR / STAGE_R.cost) * 100;
+        // Радиаторы на квартиру
+        const currentRadsPerFlat = CURRENT_SELECTION.devices / totalFlats;
+        const altRadsPerFlat = alternative.totalDevices / totalFlats;
 
-        // Определяем статус оптимизации
-        const isGoodPower = Math.abs(dQPercent) <= 5; // Q в пределах ±5%
-        const isGoodCount = alternative.totalDevices >= 90 && alternative.totalDevices <= 200;
-        const isCloserToR = alternative.totalCost < STAGE_P_CURRENT.cost;
+        // Валидация качества подбора
+        const currentQuality = validateSelectionQuality(
+            CURRENT_SELECTION.devices, CURRENT_SELECTION.powerW, totalFlats, Q_required
+        );
+        const altQuality = validateSelectionQuality(
+            alternative.totalDevices, alternative.totalPowerW, totalFlats, Q_required
+        );
+
+        // Экономия (альтернатива vs текущий)
+        const savingRub = CURRENT_SELECTION.cost - alternative.totalCost;
+        const savingPercent = CURRENT_SELECTION.cost > 0 ? (savingRub / CURRENT_SELECTION.cost) * 100 : 0;
+
+        // Определяем статус оптимизации по универсальным критериям
+        // Целевые 3 радиатора/кв., коридор 2.5–3.5
+        const isGoodPower = Math.abs(altPowerReserve) <= 15;
+        const TARGET_RADS = 3;
+        const isInCorridor = altRadsPerFlat >= 2.5 && altRadsPerFlat <= 3.5;
+        const isOptimalCount = Math.abs(altRadsPerFlat - TARGET_RADS) <= 0.1;
+        const isGoodCount = isInCorridor;
 
         let html = `
             <div class="cost-optimization-comparison">
-                <h4 style="margin-bottom: 12px; font-size: 14px; color: #333;">Сравнение трёх сценариев</h4>
+                <h4 style="margin-bottom: 12px; font-size: 14px; color: #333;">Сравнение вариантов подбора</h4>
+
+                <!-- Универсальные метрики качества -->
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; padding: 12px; background: #f5f5f5; border-radius: 8px;">
+                    <div>
+                        <div style="font-size: 11px; color: #666;">Расчётные теплопотери:</div>
+                        <div style="font-size: 14px; font-weight: 600;">${formatPower(Q_required)}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 11px; color: #666;">Квартир в здании:</div>
+                        <div style="font-size: 14px; font-weight: 600;">${totalFlats} кв.</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 11px; color: #666;">Цель: радиаторов/кв.:</div>
+                        <div style="font-size: 14px; font-weight: 600;">3 шт. <small style="color: #888;">(±0.5)</small></div>
+                    </div>
+                    <div>
+                        <div style="font-size: 11px; color: #666;">Норма: запас мощности:</div>
+                        <div style="font-size: 14px; font-weight: 600;">0–15%</div>
+                    </div>
+                </div>
+
                 <table class="results-table">
                     <thead>
                         <tr>
                             <th>Сценарий</th>
                             <th class="qty-col">Кол-во</th>
+                            <th class="qty-col">Рад./кв.</th>
                             <th class="qty-col">Q факт.</th>
+                            <th class="qty-col">Запас Q</th>
                             <th class="qty-col">Стоимость</th>
-                            <th class="qty-col">Δ от Р</th>
                         </tr>
                     </thead>
                     <tbody>
+                        ${STAGE_R ? `
                         <tr style="background: #e3f2fd;">
                             <td><strong>${STAGE_R.label}</strong></td>
                             <td class="qty-col">${STAGE_R.devices} шт.</td>
+                            <td class="qty-col">${(STAGE_R.devices / totalFlats).toFixed(1)}</td>
                             <td class="qty-col">${formatPower(STAGE_R.powerW)}</td>
-                            <td class="qty-col" style="color: #1976d2; font-weight: 600;">${formatCurrency(STAGE_R.cost)}</td>
-                            <td class="qty-col">—</td>
+                            <td class="qty-col">${formatPercent(calculateDeltaPercent(Q_required, STAGE_R.powerW))}</td>
+                            <td class="qty-col" style="color: #1976d2;">${formatCurrency(STAGE_R.cost)}</td>
                         </tr>
+                        ` : ''}
                         <tr style="background: #fff3e0;">
-                            <td><strong>${STAGE_P_CURRENT.label}</strong></td>
-                            <td class="qty-col">${STAGE_P_CURRENT.devices} шт.</td>
-                            <td class="qty-col">${formatPower(STAGE_P_CURRENT.powerW)}</td>
-                            <td class="qty-col" style="color: #e65100;">${formatCurrency(STAGE_P_CURRENT.cost)}</td>
-                            <td class="qty-col" style="color: #e65100;">+${((STAGE_P_CURRENT.cost - STAGE_R.cost) / STAGE_R.cost * 100).toFixed(0)}%</td>
+                            <td><strong>${CURRENT_SELECTION.label}</strong></td>
+                            <td class="qty-col">${CURRENT_SELECTION.devices} шт.</td>
+                            <td class="qty-col" style="color: ${currentRadsPerFlat >= 2 && currentRadsPerFlat <= 4 ? '#4caf50' : '#ff9800'};">${currentRadsPerFlat.toFixed(1)}</td>
+                            <td class="qty-col">${formatPower(CURRENT_SELECTION.powerW)}</td>
+                            <td class="qty-col" style="color: ${Math.abs(currentPowerReserve) <= 15 ? '#4caf50' : '#ff9800'};">${formatPercent(currentPowerReserve)}</td>
+                            <td class="qty-col">${CURRENT_SELECTION.cost > 0 ? formatCurrency(CURRENT_SELECTION.cost) : '—'}</td>
                         </tr>
                         <tr style="background: #e8f5e9;">
                             <td>
-                                <strong>Альтернативный П</strong><br>
+                                <strong>Альтернативный</strong><br>
                                 <small style="color: #666;">${alternative.radiators.length} типоразмера</small>
                             </td>
                             <td class="qty-col"><strong>${alternative.totalDevices} шт.</strong></td>
-                            <td class="qty-col">
-                                <strong>${formatPower(alternative.totalPowerW)}</strong><br>
-                                <small style="color: ${isGoodPower ? '#4caf50' : '#ff9800'};">(${formatPercent(dQPercent)} от Р)</small>
-                            </td>
+                            <td class="qty-col" style="color: ${isGoodCount ? '#4caf50' : '#ff9800'}; font-weight: 600;">${altRadsPerFlat.toFixed(1)}</td>
+                            <td class="qty-col"><strong>${formatPower(alternative.totalPowerW)}</strong></td>
+                            <td class="qty-col" style="color: ${isGoodPower ? '#4caf50' : '#ff9800'}; font-weight: 600;">${formatPercent(altPowerReserve)}</td>
                             <td class="qty-col" style="color: #2e7d32; font-weight: 700;">${formatCurrency(alternative.totalCost)}</td>
-                            <td class="qty-col" style="color: ${costDiffFromRPercent < 35 ? '#4caf50' : '#ff9800'};">${formatPercent(costDiffFromRPercent)}</td>
                         </tr>
                     </tbody>
                 </table>
+
+                <!-- Проблемы качества (если есть) -->
+                ${!altQuality.isValid ? `
+                <div style="margin-top: 12px; padding: 10px; background: #fff3e0; border-radius: 6px; border-left: 3px solid #ff9800;">
+                    <div style="font-size: 12px; color: #e65100; font-weight: 600;">Замечания к альтернативному варианту:</div>
+                    <ul style="margin: 4px 0 0 16px; padding: 0; font-size: 12px; color: #666;">
+                        ${altQuality.issues.map(issue => `<li>${issue}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
             </div>
         `;
 
@@ -846,45 +1001,60 @@ const UI = {
         }
 
         // === БЛОК ЭКОНОМИИ ===
-        html += `
-            <div class="optimization-summary" style="margin-top: 20px; padding: 16px; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 8px; border-left: 4px solid #4caf50;">
-                <h4 style="margin: 0 0 12px 0; color: #2e7d32;">Результаты оптимизации</h4>
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
-                    <div>
-                        <div style="font-size: 12px; color: #666;">Экономия относительно текущего П:</div>
-                        <div style="font-size: 18px; font-weight: 700; color: #2e7d32;">
-                            ${savingRub > 0 ? '−' : '+'}${formatCurrency(Math.abs(savingRub))}
-                            <span style="font-size: 14px; font-weight: 500;">(${savingPercent.toFixed(1)}%)</span>
+        if (savingRub !== 0) {
+            html += `
+                <div class="optimization-summary" style="margin-top: 20px; padding: 16px; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 8px; border-left: 4px solid #4caf50;">
+                    <h4 style="margin: 0 0 12px 0; color: #2e7d32;">Результаты оптимизации</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div>
+                            <div style="font-size: 12px; color: #666;">Экономия относительно текущего подбора:</div>
+                            <div style="font-size: 18px; font-weight: 700; color: ${savingRub > 0 ? '#2e7d32' : '#c62828'};">
+                                ${savingRub > 0 ? '−' : '+'}${formatCurrency(Math.abs(savingRub))}
+                                <span style="font-size: 14px; font-weight: 500;">(${Math.abs(savingPercent).toFixed(1)}%)</span>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div style="font-size: 12px; color: #666;">Отклонение Q от стадии Р:</div>
-                        <div style="font-size: 18px; font-weight: 700; color: ${isGoodPower ? '#4caf50' : '#ff9800'};">
-                            ${formatPercent(dQPercent)}
-                            <span style="font-size: 12px; font-weight: 400;">${isGoodPower ? '✓ в норме' : '⚠ вне ±5%'}</span>
+                        <div>
+                            <div style="font-size: 12px; color: #666;">Запас мощности (альтернатива):</div>
+                            <div style="font-size: 18px; font-weight: 700; color: ${isGoodPower ? '#4caf50' : '#ff9800'};">
+                                ${formatPercent(altPowerReserve)}
+                                <span style="font-size: 12px; font-weight: 400;">${isGoodPower ? '✓ в норме' : '⚠ вне 0–15%'}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        `;
+            `;
+        }
 
-        // === СТАТУС ПРОВЕРКИ ===
+        // === СТАТУС ПРОВЕРКИ (универсальные критерии) ===
+        const deviationFromTarget = Math.abs(altRadsPerFlat - TARGET_RADS);
         const checks = [
-            { ok: isGoodPower, label: `Q ≈ ${formatPower(STAGE_R.powerW)} (±5%)`, value: formatPower(alternative.totalPowerW) },
-            { ok: isGoodCount, label: `Кол-во в диапазоне 90–200`, value: `${alternative.totalDevices} шт.` },
-            { ok: isCloserToR, label: `Стоимость ближе к Р, чем текущий П`, value: formatCurrency(alternative.totalCost) }
+            { ok: isGoodPower, label: `Запас мощности 0–15%`, value: formatPercent(altPowerReserve) },
+            {
+                ok: isOptimalCount,
+                warn: isInCorridor && !isOptimalCount,
+                label: `Радиаторов ≈3 шт./кв. (цель)`,
+                value: `${altRadsPerFlat.toFixed(2)} шт./кв.`,
+                hint: isOptimalCount ? '✓ идеально' : isInCorridor ? `в коридоре (±${deviationFromTarget.toFixed(2)})` : `вне коридора`
+            },
+            { ok: alternative.totalPowerW >= Q_required, label: `Покрытие теплопотерь ≥100%`, value: formatPower(alternative.totalPowerW) }
         ];
 
         html += `
             <div class="optimization-checks" style="margin-top: 16px; padding: 12px; background: #fafafa; border-radius: 6px;">
-                <h5 style="margin: 0 0 8px 0; font-size: 13px; color: #666;">Проверка критериев:</h5>
-                ${checks.map(c => `
+                <h5 style="margin: 0 0 8px 0; font-size: 13px; color: #666;">Проверка универсальных критериев качества:</h5>
+                ${checks.map(c => {
+                    // Цвет: зелёный (ok), жёлтый (warn), красный (плохо)
+                    const iconColor = c.ok ? '#4caf50' : (c.warn ? '#ff9800' : '#f44336');
+                    const icon = c.ok ? '✓' : (c.warn ? '◐' : '✗');
+                    const valueColor = c.ok ? '#2e7d32' : (c.warn ? '#e65100' : '#c62828');
+                    return `
                     <div style="display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 13px;">
-                        <span style="color: ${c.ok ? '#4caf50' : '#f44336'};">${c.ok ? '✓' : '✗'}</span>
+                        <span style="color: ${iconColor};">${icon}</span>
                         <span>${c.label}:</span>
-                        <strong style="color: ${c.ok ? '#2e7d32' : '#c62828'};">${c.value}</strong>
+                        <strong style="color: ${valueColor};">${c.value}</strong>
+                        ${c.hint ? `<small style="color: #888; margin-left: 4px;">${c.hint}</small>` : ''}
                     </div>
-                `).join('')}
+                `}).join('')}
             </div>
         `;
 
@@ -926,7 +1096,11 @@ const UI = {
         } else if (isAutoMode) {
             radiatorInfo = `<span class="auto-badge" style="margin-right: 8px;">АВТО</span>Автоподбор для каждой секции`;
         } else {
-            radiatorInfo = `Prado Universal тип ${params.radiatorType}, H=${params.radiatorHeight} мм`;
+            // Ручной режим: показываем тип, высоту и длину (если фиксированная)
+            const lengthInfo = params.radiatorLength && params.radiatorLength !== 'auto'
+                ? `, L=${params.radiatorLength} мм <span style="color: #28a745; font-size: 11px;">(фикс.)</span>`
+                : '';
+            radiatorInfo = `Prado Universal тип ${params.radiatorType}, H=${params.radiatorHeight} мм${lengthInfo}`;
         }
 
         let html = `
@@ -1152,12 +1326,14 @@ const UI = {
     },
 
     readHeatingParams() {
+        const lengthValue = this.elements.radiatorLength?.value;
         return {
             t_supply: parseFloat(this.elements.t_supply.value) || 85,
             t_return: parseFloat(this.elements.t_return.value) || 60,
             t_room: parseFloat(this.elements.t_room.value) || 20,
             radiatorType: parseInt(this.elements.radiatorType.value) || 22,
-            radiatorHeight: parseInt(this.elements.radiatorHeight.value) || 500
+            radiatorHeight: parseInt(this.elements.radiatorHeight.value) || 500,
+            radiatorLength: lengthValue === 'auto' ? 'auto' : (parseInt(lengthValue) || 'auto')
         };
     },
 
@@ -1174,6 +1350,9 @@ const UI = {
         this.elements.t_room.value = params.t_room;
         this.elements.radiatorType.value = params.radiatorType;
         this.elements.radiatorHeight.value = params.radiatorHeight;
+        if (this.elements.radiatorLength && params.radiatorLength !== undefined) {
+            this.elements.radiatorLength.value = params.radiatorLength;
+        }
     },
 
     // === Чтение/запись площадей ограждающих конструкций ===
@@ -1207,6 +1386,56 @@ const UI = {
                 document.body.classList.remove('print-mode');
             }, 500);
         }, 100);
+    },
+
+    // === Отчёт по коэффициенту проекта (заглушка) ===
+    renderKprojReport() {
+        // Функция-заглушка для инициализации
+        // Можно добавить логику отображения отчёта по k_proj здесь
+    },
+
+    // === Обновление списка длин радиатора из каталога ===
+    updateRadiatorLengthOptions() {
+        const lengthSelect = this.elements.radiatorLength;
+        if (!lengthSelect) return;
+
+        // Получаем текущие выбранные тип и высоту
+        const selectedType = parseInt(this.elements.radiatorType?.value) || 22;
+        const selectedHeight = parseInt(this.elements.radiatorHeight?.value) || 500;
+
+        // Сохраняем текущее выбранное значение
+        const currentValue = lengthSelect.value;
+
+        // Очищаем текущие опции
+        lengthSelect.innerHTML = '';
+
+        // Добавляем опцию "Авто"
+        const autoOption = document.createElement('option');
+        autoOption.value = 'auto';
+        autoOption.textContent = 'Авто (по мощности)';
+        lengthSelect.appendChild(autoOption);
+
+        // Получаем уникальные длины из каталога для выбранного типа и высоты
+        const lengths = RADIATOR_CATALOG
+            .filter(r => r.type === selectedType && r.height === selectedHeight)
+            .map(r => r.length)
+            .filter((v, i, a) => a.indexOf(v) === i)
+            .sort((a, b) => a - b);
+
+        // Добавляем опции длин
+        lengths.forEach(length => {
+            const option = document.createElement('option');
+            option.value = length;
+            option.textContent = `${length} мм`;
+            lengthSelect.appendChild(option);
+        });
+
+        // Восстанавливаем выбранное значение если оно существует в новом списке
+        if (currentValue === 'auto' || lengths.includes(parseInt(currentValue))) {
+            lengthSelect.value = currentValue;
+        } else {
+            lengthSelect.value = 'auto';
+        }
     }
 };
 
@@ -1221,6 +1450,9 @@ const App = {
 
         this.bindEvents();
         this.renderProjects();
+
+        // Инициализируем список длин радиаторов
+        UI.updateRadiatorLengthOptions();
 
         // Инициализируем отображение k_proj отчёта
         UI.renderKprojReport();
@@ -1289,8 +1521,16 @@ const App = {
         });
 
         ['radiatorType', 'radiatorHeight'].forEach(id => {
-            UI.elements[id].addEventListener('change', () => this.updateDisplays());
+            UI.elements[id].addEventListener('change', () => {
+                UI.updateRadiatorLengthOptions();
+                this.updateDisplays();
+            });
         });
+
+        // Обработчик изменения длины радиатора
+        if (UI.elements.radiatorLength) {
+            UI.elements.radiatorLength.addEventListener('change', () => this.updateDisplays());
+        }
 
         // Климатические параметры
         ['t_outside', 't_inside', 'h1', 'hn'].forEach(id => {
@@ -1340,6 +1580,13 @@ const App = {
         }
         if (UI.elements.radiatorHeight) {
             UI.elements.radiatorHeight.disabled = isAutoMode;
+        }
+        if (UI.elements.radiatorLength) {
+            UI.elements.radiatorLength.disabled = isAutoMode;
+            // В авто-режиме сбрасываем на "auto"
+            if (isAutoMode) {
+                UI.elements.radiatorLength.value = 'auto';
+            }
         }
 
         // Обновляем отображение информации о радиаторе
@@ -1661,7 +1908,11 @@ const App = {
                 uValues: U_VALUES,
                 reserveFactor: RESERVE_FACTOR,
                 // Режим подбора
-                autoMode
+                autoMode,
+                // Параметры радиатора (для ручного режима)
+                radiatorType: heatingParams.radiatorType,
+                radiatorHeight: heatingParams.radiatorHeight,
+                radiatorLength: heatingParams.radiatorLength
             }
         };
 
@@ -1690,11 +1941,14 @@ const App = {
                     RADIATORS_PER_FLAT
                 );
             } else {
+                // Ручной режим: передаём flatsTotal для ограничения 2.5–3.0 рад/кв.
                 radiators = calculateRadiatorsForSection(
                     sectionHeatLoss,
                     heatingParams.radiatorType,
                     heatingParams.radiatorHeight,
-                    deltaTRadiator
+                    deltaTRadiator,
+                    heatingParams.radiatorLength,
+                    flatsTotal  // Количество квартир для ограничения по коридору
                 );
             }
 

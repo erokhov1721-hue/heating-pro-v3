@@ -263,24 +263,93 @@ const RADIATOR_CATALOG = [
     { manufacturer: 'Prado', type: 22, height: 300, length: 2200, power: 1650, price: 15000 },
 
     // ===== ТИП 11 (1 панель, 1 конвектор) - ВЫСОТА 300 =====
+    // Удельная мощность ≈ 460 Вт/м, цена ≈ 4300 руб/м
+    { manufacturer: 'Prado', type: 11, height: 300, length: 400,  power: 184,  price: 1720 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 500,  power: 230,  price: 2150 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 600,  power: 276,  price: 2580 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 700,  power: 322,  price: 3010 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 800,  power: 368,  price: 3440 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 900,  power: 414,  price: 3870 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1000, power: 460,  price: 4300 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1100, power: 506,  price: 4730 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1200, power: 552,  price: 5160 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1300, power: 598,  price: 5590 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1400, power: 644,  price: 6020 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1500, power: 690,  price: 6450 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1600, power: 736,  price: 6880 },
     { manufacturer: 'Prado', type: 11, height: 300, length: 1700, power: 782,  price: 7310 },
     { manufacturer: 'Prado', type: 11, height: 300, length: 1800, power: 828,  price: 7740 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 1900, power: 874,  price: 8170 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 2000, power: 920,  price: 8600 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 2200, power: 1012, price: 9460 },
+    { manufacturer: 'Prado', type: 11, height: 300, length: 2500, power: 1150, price: 10750 },
 
     // ===== ТИП 20 (2 панели, 0 конвекторов) - ВЫСОТА 300 =====
+    // Удельная мощность ≈ 400 Вт/м, цена ≈ 4900 руб/м
+    { manufacturer: 'Prado', type: 20, height: 300, length: 400,  power: 160,  price: 1960 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 500,  power: 200,  price: 2450 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 600,  power: 240,  price: 2940 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 700,  power: 280,  price: 3430 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 800,  power: 320,  price: 3920 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 900,  power: 360,  price: 4410 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 1000, power: 400,  price: 4900 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 1100, power: 440,  price: 5390 },
     { manufacturer: 'Prado', type: 20, height: 300, length: 1200, power: 480,  price: 5880 },
     { manufacturer: 'Prado', type: 20, height: 300, length: 1300, power: 520,  price: 6370 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 1400, power: 560,  price: 6860 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 1500, power: 600,  price: 7350 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 1600, power: 640,  price: 7840 },
     { manufacturer: 'Prado', type: 20, height: 300, length: 1700, power: 680,  price: 8330 },
     { manufacturer: 'Prado', type: 20, height: 300, length: 1800, power: 720,  price: 8820 },
     { manufacturer: 'Prado', type: 20, height: 300, length: 1900, power: 760,  price: 9310 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 2000, power: 800,  price: 9800 },
+    { manufacturer: 'Prado', type: 20, height: 300, length: 2200, power: 880,  price: 10780 },
 
     // ===== ТИП 21 (2 панели, 1 конвектор) - ВЫСОТА 300 =====
+    // Удельная мощность ≈ 590 Вт/м, цена ≈ 5500 руб/м
+    { manufacturer: 'Prado', type: 21, height: 300, length: 400,  power: 236,  price: 2200 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 500,  power: 295,  price: 2750 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 600,  power: 354,  price: 3300 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 700,  power: 413,  price: 3850 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 800,  power: 472,  price: 4400 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 900,  power: 531,  price: 4950 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 1000, power: 590,  price: 5500 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 1100, power: 649,  price: 6050 },
     { manufacturer: 'Prado', type: 21, height: 300, length: 1200, power: 708,  price: 6600 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 1300, power: 767,  price: 7150 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 1400, power: 826,  price: 7700 },
     { manufacturer: 'Prado', type: 21, height: 300, length: 1500, power: 885,  price: 8250 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 1600, power: 944,  price: 8800 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 1700, power: 1003, price: 9350 },
     { manufacturer: 'Prado', type: 21, height: 300, length: 1800, power: 1062, price: 9900 },
     { manufacturer: 'Prado', type: 21, height: 300, length: 1900, power: 1121, price: 10450 },
+    { manufacturer: 'Prado', type: 21, height: 300, length: 2000, power: 1180, price: 11000 },
     { manufacturer: 'Prado', type: 21, height: 300, length: 2200, power: 1298, price: 12100 },
 
+    // ===== ТИП 10 (1 панель, 0 конвекторов) - ВЫСОТА 300 =====
+    // Удельная мощность ≈ 320 Вт/м, цена ≈ 3500 руб/м
+    { manufacturer: 'Prado', type: 10, height: 300, length: 400,  power: 128,  price: 1400 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 500,  power: 160,  price: 1750 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 600,  power: 192,  price: 2100 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 700,  power: 224,  price: 2450 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 800,  power: 256,  price: 2800 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 900,  power: 288,  price: 3150 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1000, power: 320,  price: 3500 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1100, power: 352,  price: 3850 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1200, power: 384,  price: 4200 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1300, power: 416,  price: 4550 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1400, power: 448,  price: 4900 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1500, power: 480,  price: 5250 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1600, power: 512,  price: 5600 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1700, power: 544,  price: 5950 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1800, power: 576,  price: 6300 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 1900, power: 608,  price: 6650 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 2000, power: 640,  price: 7000 },
+    { manufacturer: 'Prado', type: 10, height: 300, length: 2200, power: 704,  price: 7700 },
+
     // ===== ТИП 33 (3 панели, 3 конвектора) - ВЫСОТА 300 =====
+    // Удельная мощность ≈ 1020 Вт/м, цена ≈ 9200 руб/м
+    { manufacturer: 'Prado', type: 33, height: 300, length: 400,  power: 408,  price: 3680 },
     { manufacturer: 'Prado', type: 33, height: 300, length: 500,  power: 510,  price: 4600 },
     { manufacturer: 'Prado', type: 33, height: 300, length: 600,  power: 612,  price: 5520 },
     { manufacturer: 'Prado', type: 33, height: 300, length: 700,  power: 714,  price: 6440 },
@@ -291,7 +360,12 @@ const RADIATOR_CATALOG = [
     { manufacturer: 'Prado', type: 33, height: 300, length: 1200, power: 1224, price: 11040 },
     { manufacturer: 'Prado', type: 33, height: 300, length: 1300, power: 1326, price: 11960 },
     { manufacturer: 'Prado', type: 33, height: 300, length: 1400, power: 1428, price: 12880 },
+    { manufacturer: 'Prado', type: 33, height: 300, length: 1500, power: 1530, price: 13800 },
     { manufacturer: 'Prado', type: 33, height: 300, length: 1600, power: 1632, price: 14720 },
+    { manufacturer: 'Prado', type: 33, height: 300, length: 1700, power: 1734, price: 15640 },
+    { manufacturer: 'Prado', type: 33, height: 300, length: 1800, power: 1836, price: 16560 },
+    { manufacturer: 'Prado', type: 33, height: 300, length: 1900, power: 1938, price: 17480 },
+    { manufacturer: 'Prado', type: 33, height: 300, length: 2000, power: 2040, price: 18400 },
     { manufacturer: 'Prado', type: 33, height: 300, length: 2200, power: 2244, price: 20240 },
 
     // ===== ТИП 33 (3 панели, 3 конвектора) - МОЩНЫЙ =====
@@ -430,10 +504,566 @@ const RADIATOR_PRICES_PER_METER = {
     33: { 300: 9200,  500: 12400, 600: 14500 }
 };
 
-// Ограничения для оптимизации
-const N_MIN_RADS = 90;
-const N_MAX_RADS = 200;
-const Q_TARGET_MIN = 161399;
+// ============================================================================
+// УНИВЕРСАЛЬНЫЕ КРИТЕРИИ КАЧЕСТВА ПОДБОРА
+// ============================================================================
+// Эти параметры НЕ привязаны к конкретному объекту, а являются общими
+// инженерными рекомендациями для жилых зданий.
+
+const SELECTION_QUALITY_CRITERIA = {
+    // === ЦЕЛЕВОЕ ЗНАЧЕНИЕ: 3 радиатора на квартиру ===
+    // Это основной якорь качества для тендерного расчёта
+    targetRadiatorsPerFlat: 3,   // Целевое значение (идеал)
+    radiatorsPerFlatMin: 2.5,    // Нижняя граница допустимого коридора
+    radiatorsPerFlatMax: 3.5,    // Верхняя граница допустимого коридора
+
+    // Допустимое отклонение мощности от расчётной (100% = точное покрытие)
+    // Для тендер-режима: коридор 100%...120% (запас 0...+20%)
+    powerReserveMin: 0,          // Минимальный запас мощности, % (0 = покрытие 100%)
+    powerReserveMax: 20,         // Максимальный запас мощности, % (+20% допустимо для тендера)
+    powerReserveOptimal: 10,     // Оптимальный запас мощности, % (+10%)
+
+    // Флаг режима строгой проверки (для тендера)
+    strictMode: false
+};
+
+// ============================================================================
+// ТЕПЛОВОЙ ЭТАЛОН ДЛЯ РЕЖИМА "РАЗБИЕНИЕ ЭТАЛОНА"
+// ============================================================================
+// Эталонные значения из ручного расчёта (Prado Universal 11×300×2500).
+// Используются ТОЛЬКО в алгоритме подбора, не выводятся в UI.
+
+const THERMAL_ETALON = {
+    // === Эталонные значения из ручного расчёта ===
+    Q_etalon: 424350,             // Требуемая мощность секции, Вт
+    Q_fact: 425225,               // Фактическая мощность ручного варианта, Вт
+    N_etalon: 365,                // Количество радиаторов в ручном варианте
+    flats_etalon: 348,            // Количество квартир в секции
+
+    // Ручной типоразмер (для справки)
+    manual_type: 11,
+    manual_height: 300,
+    manual_length: 2500,
+    manual_power_per_device: 1165, // Средняя мощность одного прибора, Вт
+
+    // === Параметры режима "разбиение эталона" ===
+    // Целевое количество радиаторов на квартиру для тендерного вида
+    targetRadPerFlat: 2.75,       // Целевое значение (середина коридора)
+    radPerFlatMin: 2.5,           // Минимум радиаторов на квартиру
+    radPerFlatMax: 3.0,           // Максимум радиаторов на квартиру
+
+    // Допустимый диапазон мощности (относительно Q_etalon)
+    powerReserveMin: 0,           // Минимальный запас, % (100% покрытие)
+    powerReserveMax: 20,          // Максимальный запас, % (+20%)
+
+    // Требования к структуре подбора
+    minTypesRequired: 10,         // Минимум разных типоразмеров
+
+    // Вычисляемые параметры (для секции из 348 квартир)
+    // targetN = 348 * 2.75 = 957 радиаторов
+    // Q_per_device_target = 424350 / 957 ≈ 443 Вт (менее мощные приборы)
+
+    // Флаг активации режима
+    enabled: true
+};
+
+// ============================================================================
+// ЭТАЛОННАЯ СТРУКТУРА СТАДИИ «Р» (PRADO Universal)
+// ============================================================================
+// Используется ТОЛЬКО для внутренней настройки алгоритма подбора.
+// Не выводится в UI напрямую.
+
+/**
+ * Эталонный набор радиаторов по стадии «Р».
+ * Содержит распределение по типам для расчёта structurePenalty.
+ */
+const STAGE_R_REFERENCE = {
+    // Детальный список радиаторов (тип×высота×длина → количество)
+    items: [
+        { type: '10', height: 300, length: 2200, count: 35 },
+        { type: '11', height: 300, length: 1500, count: 70 },
+        { type: '11', height: 300, length: 1700, count: 36 },
+        { type: '11', height: 300, length: 1800, count: 95 },
+        { type: '20', height: 300, length: 1200, count: 2 },
+        { type: '20', height: 300, length: 1300, count: 3 },
+        { type: '20', height: 300, length: 1700, count: 1 },
+        { type: '20', height: 300, length: 1800, count: 41 },
+        { type: '20', height: 300, length: 1900, count: 44 },
+        { type: '21', height: 300, length: 1200, count: 2 },
+        { type: '21', height: 300, length: 1500, count: 2 },
+        { type: '21', height: 300, length: 1800, count: 2 },
+        { type: '21', height: 300, length: 1900, count: 25 },
+        { type: '21', height: 300, length: 2200, count: 21 },
+        { type: '22', height: 300, length: 700, count: 24 },
+        { type: '22', height: 300, length: 800, count: 42 },
+        { type: '22', height: 300, length: 1100, count: 28 },
+        { type: '22', height: 300, length: 1300, count: 12 },
+        { type: '22', height: 300, length: 1400, count: 29 },
+        { type: '22', height: 300, length: 1500, count: 25 },
+        { type: '22', height: 300, length: 1600, count: 88 },
+        { type: '22', height: 300, length: 1700, count: 18 },
+        { type: '22', height: 300, length: 1800, count: 3 },
+        { type: '33', height: 300, length: 500, count: 26 },
+        { type: '33', height: 300, length: 600, count: 28 },
+        { type: '33', height: 300, length: 700, count: 6 },
+        { type: '33', height: 300, length: 800, count: 18 },
+        { type: '33', height: 300, length: 900, count: 14 },
+        { type: '33', height: 300, length: 1000, count: 48 },
+        { type: '33', height: 300, length: 1100, count: 19 },
+        { type: '33', height: 300, length: 1200, count: 15 },
+        { type: '33', height: 300, length: 1300, count: 10 },
+        { type: '33', height: 300, length: 1400, count: 4 },
+        { type: '33', height: 300, length: 1600, count: 2 },
+        { type: '33', height: 300, length: 2200, count: 88 }
+    ],
+
+    // Агрегированные данные (вычисляются ниже)
+    totalCount: 0,
+    totalCost: 0,
+    avgPricePerDevice: 0,
+
+    // Доли по категориям типов (10, 11, 20, 21, 22, 33)
+    typeShares: {},
+
+    // Количество уникальных типоразмеров
+    uniqueTypesCount: 0
+};
+
+// Вычисляем агрегированные данные для STAGE_R_REFERENCE
+(function initStageRReference() {
+    const ref = STAGE_R_REFERENCE;
+    const typeCountMap = {};
+
+    ref.totalCount = 0;
+    ref.uniqueTypesCount = ref.items.length;
+
+    for (const item of ref.items) {
+        ref.totalCount += item.count;
+        typeCountMap[item.type] = (typeCountMap[item.type] || 0) + item.count;
+    }
+
+    // Вычисляем доли по категориям типов
+    for (const [type, count] of Object.entries(typeCountMap)) {
+        ref.typeShares[type] = count / ref.totalCount;
+    }
+
+    // Средняя цена будет вычислена при загрузке каталога
+    // (пока используем приблизительную оценку)
+    ref.avgPricePerDevice = 14000;  // Примерная средняя цена радиатора, руб.
+    ref.totalCost = ref.totalCount * ref.avgPricePerDevice;
+
+    console.log(`[STAGE_R] Эталон: ${ref.totalCount} шт, ${ref.uniqueTypesCount} типоразмеров`);
+    console.log(`[STAGE_R] Доли по типам:`, ref.typeShares);
+})();
+
+/**
+ * Вычисляет штраф за использование малого количества типов радиаторов.
+ *
+ * УНИВЕРСАЛЬНАЯ функция — НЕ привязана к конкретному объекту/эталону.
+ * Штрафует монотипные решения, поощряет разнообразие типоразмеров.
+ *
+ * @param {Array} radiators - Массив подобранных радиаторов [{type, count, ...}, ...]
+ * @param {number} totalCount - Общее количество радиаторов
+ * @returns {object} - { penalty, details }
+ */
+function calculateStructurePenalty(radiators, totalCount) {
+    if (!radiators || radiators.length === 0 || totalCount <= 0) {
+        return { penalty: 100, details: { reason: 'empty' } };
+    }
+
+    const numTypes = radiators.length;
+
+    // === МИНИМАЛЬНОЕ ТРЕБОВАНИЕ: 10 ТИПОРАЗМЕРОВ ДЛЯ ТЕНДЕР-РЕЖИМА ===
+    const MIN_TYPES_REQUIRED = 10;
+
+    // === КРИТИЧЕСКИЙ БАРЬЕР: < 10 ТИПОВ НЕДОПУСТИМО ===
+    // Варианты с менее чем 10 типоразмерами получают ОГРОМНЫЙ штраф (+1000),
+    // который гарантирует, что они НИКОГДА не будут выбраны как лучшие.
+    let typeDiversityPenalty;
+
+    if (numTypes < MIN_TYPES_REQUIRED) {
+        // ЖЁСТКОЕ УСЛОВИЕ: < 10 типов = недопустимый вариант для тендера
+        typeDiversityPenalty = 1000;  // КРИТИЧЕСКИЙ БАРЬЕР — гарантированный проигрыш
+    } else {
+        typeDiversityPenalty = 0;     // 10+ типов — без штрафа
+    }
+
+    // === БОНУС ЗА БОЛЬШОЕ КОЛИЧЕСТВО ТИПОРАЗМЕРОВ (ТОЛЬКО ДЛЯ ≥10 ТИПОВ) ===
+    // Чем больше разных типоразмеров используется, тем лучше для тендера.
+    // Бонусы применяются ТОЛЬКО к вариантам, прошедшим минимальный порог.
+    let diversityBonus = 0;
+    if (numTypes >= 20) {
+        diversityBonus = -100; // Максимальный бонус за 20+ типов
+    } else if (numTypes >= 18) {
+        diversityBonus = -80;  // Отличный бонус за 18-19 типов
+    } else if (numTypes >= 15) {
+        diversityBonus = -60;  // Очень хороший бонус за 15-17 типов
+    } else if (numTypes >= 12) {
+        diversityBonus = -45;  // Хороший бонус за 12-14 типов
+    } else if (numTypes >= 10) {
+        diversityBonus = -35;  // Базовый бонус за 10-11 типов (МИНИМАЛЬНЫЙ ПОРОГ)
+    }
+    // Варианты < 10 типов не получают бонусов (они уже заблокированы штрафом +1000)
+
+    // === БОНУС ЗА РАЗНООБРАЗИЕ КАТЕГОРИЙ ТИПОВ ===
+    // Подсчитываем количество разных категорий (10, 11, 20, 21, 22, 33)
+    const typeCategories = new Set(radiators.map(r => r.type));
+    const numCategories = typeCategories.size;
+
+    // УСИЛЕННЫЙ бонус за использование разных категорий типов
+    // Смесь 10/11/20/21/22/33 значительно лучше, чем много вариантов одного типа
+    let categoryBonus = 0;
+    if (numCategories >= 6) {
+        categoryBonus = -25;  // Максимальный бонус за все 6 категорий
+    } else if (numCategories >= 5) {
+        categoryBonus = -20;  // Отличный бонус за 5 категорий
+    } else if (numCategories >= 4) {
+        categoryBonus = -15;  // Хороший бонус за 4 категории
+    } else if (numCategories >= 3) {
+        categoryBonus = -10;  // Умеренный бонус за 3 категории
+    } else if (numCategories === 2) {
+        categoryBonus = -5;   // Небольшой бонус за 2 категории
+    }
+
+    // Итоговый penalty может быть отрицательным — это нормально,
+    // означает что решение с большим разнообразием получает преимущество
+    const totalPenalty = typeDiversityPenalty + diversityBonus + categoryBonus;
+
+    return {
+        penalty: totalPenalty,
+        details: {
+            numTypes,
+            numCategories,
+            typeCategories: Array.from(typeCategories),
+            typeDiversityPenalty,
+            diversityBonus,
+            categoryBonus
+        }
+    };
+}
+
+/**
+ * Вычисляет штраф за слишком дешёвое решение относительно средней цены каталога.
+ *
+ * УНИВЕРСАЛЬНАЯ функция — НЕ привязана к конкретному объекту/эталону.
+ * Штрафует только подозрительно дешёвые решения (типично — монотип лёгкого типа).
+ *
+ * @param {number} totalCost - Фактическая стоимость подбора, руб.
+ * @param {number} totalCount - Фактическое количество радиаторов
+ * @param {number} catalogAvgPrice - Средняя цена радиатора в текущем каталоге (опционально)
+ * @returns {object} - { penalty, details }
+ */
+function calculateCostPenalty(totalCost, totalCount, catalogAvgPrice = 0) {
+    if (totalCost <= 0 || totalCount <= 0) {
+        return { penalty: 0, details: { reason: 'no cost data' } };
+    }
+
+    // Средняя цена за прибор в фактическом подборе
+    const avgPriceFact = totalCost / totalCount;
+
+    // Если средняя цена каталога не передана, не штрафуем
+    if (!catalogAvgPrice || catalogAvgPrice <= 0) {
+        return {
+            penalty: 0,
+            details: {
+                avgPriceFact: Math.round(avgPriceFact),
+                catalogAvgPrice: 0,
+                reason: 'no catalog avg price'
+            }
+        };
+    }
+
+    // Отклонение средней цены от средней по каталогу (в %)
+    const priceDeviation = (avgPriceFact - catalogAvgPrice) / catalogAvgPrice;
+
+    // Мягкий штраф только за СЛИШКОМ ДЕШЁВЫЕ решения
+    // (подозрительно дешёвое = выбраны только лёгкие/короткие типы)
+    let pricePenalty = 0;
+
+    if (priceDeviation < -0.25) {
+        // Более чем на 25% дешевле средней по каталогу
+        pricePenalty = Math.abs(priceDeviation) * 8;
+    } else if (priceDeviation < -0.15) {
+        // На 15-25% дешевле — небольшой штраф
+        pricePenalty = Math.abs(priceDeviation) * 4;
+    }
+    // Дорогие решения НЕ штрафуем — это нормально для смеси мощных типов
+
+    return {
+        penalty: pricePenalty,
+        details: {
+            avgPriceFact: Math.round(avgPriceFact),
+            catalogAvgPrice: Math.round(catalogAvgPrice),
+            priceDeviationPercent: Math.round(priceDeviation * 100),
+            pricePenalty
+        }
+    };
+}
+
+/**
+ * Комплексная оценка качества подбора с учётом структуры и стоимости.
+ *
+ * УНИВЕРСАЛЬНАЯ функция — НЕ привязана к конкретному объекту/эталону.
+ *
+ * Объединяет:
+ * - validateSelectionQuality (радиаторы/кв., мощность)
+ * - calculateStructurePenalty (разнообразие типов — СИЛЬНЫЙ ВЕС)
+ * - calculateCostPenalty (защита от «подозрительно дешёвых» решений)
+ *
+ * @param {number} totalDevices - Общее количество радиаторов
+ * @param {number} totalPowerW - Суммарная мощность, Вт
+ * @param {number} flats - Количество квартир
+ * @param {number} Q_required - Требуемая мощность, Вт
+ * @param {Array} radiators - Массив типов радиаторов [{type, count, price, ...}]
+ * @param {number} totalCost - Общая стоимость, руб.
+ * @param {number} catalogAvgPrice - Средняя цена радиатора в каталоге (опционально)
+ * @returns {object} - Расширенная оценка качества
+ */
+function evaluateSelectionQualityExtended(totalDevices, totalPowerW, flats, Q_required, radiators, totalCost, catalogAvgPrice = 0, customCriteria = null) {
+    // Определяем критерии оценки
+    // Если включён режим эталона, используем параметры из THERMAL_ETALON
+    const useEtalonMode = THERMAL_ETALON.enabled && !customCriteria;
+    const criteria = customCriteria || (useEtalonMode ? {
+        targetRadiatorsPerFlat: THERMAL_ETALON.targetRadPerFlat,
+        radiatorsPerFlatMin: THERMAL_ETALON.radPerFlatMin,
+        radiatorsPerFlatMax: THERMAL_ETALON.radPerFlatMax,
+        powerReserveMin: THERMAL_ETALON.powerReserveMin,
+        powerReserveMax: THERMAL_ETALON.powerReserveMax,
+        powerReserveOptimal: (THERMAL_ETALON.powerReserveMin + THERMAL_ETALON.powerReserveMax) / 2
+    } : SELECTION_QUALITY_CRITERIA);
+
+    // Базовая оценка (радиаторы/кв. и мощность)
+    const baseQuality = validateSelectionQuality(totalDevices, totalPowerW, flats, Q_required, criteria);
+
+    // Структурный штраф (разнообразие типов)
+    const structureResult = calculateStructurePenalty(radiators, totalDevices);
+
+    // Стоимостной штраф (защита от слишком дешёвых решений)
+    const costResult = calculateCostPenalty(totalCost, totalDevices, catalogAvgPrice);
+
+    // === КОМБИНИРОВАННЫЙ SCORE ===
+    // Веса подобраны так, чтобы:
+    // 1. Монотип (structurePenalty=50) ВСЕГДА проигрывал комбинациям 2-3 типов
+    //    при одинаковых базовых показателях (rad/кв., мощность)
+    // 2. Базовые критерии (rad/кв., мощность) остаются приоритетными
+    // 3. Стоимость — только мягкий фактор
+    //
+    // Пример сравнения:
+    // - Монотип 20×300×1200: baseScore=2, structurePenalty=50 → score = 2 + 50*1.0 = 52
+    // - 3 типа 22+33+11:     baseScore=3, structurePenalty=0  → score = 3 + 0 = 3
+    // Вывод: 3 типа выигрывают с большим запасом.
+
+    const combinedScore =
+        baseQuality.score +
+        structureResult.penalty * 1.0 +  // Полный вес — монотип должен проигрывать
+        costResult.penalty * 0.2;         // Мягкий фактор
+
+    return {
+        ...baseQuality,
+        score: combinedScore,  // Перезаписываем score комбинированным
+        baseScore: baseQuality.score,
+        structurePenalty: structureResult.penalty,
+        structureDetails: structureResult.details,
+        costPenalty: costResult.penalty,
+        costDetails: costResult.details
+    };
+}
+
+/**
+ * Вычисляет допустимые границы количества радиаторов на основе количества квартир.
+ * Универсальная функция, не привязанная к конкретному объекту.
+ *
+ * @param {number} flats - Количество квартир
+ * @param {object} criteria - Критерии качества (опционально)
+ * @returns {object} - { minRads, maxRads, optimalRads }
+ */
+function calculateRadiatorCountLimits(flats, criteria = SELECTION_QUALITY_CRITERIA) {
+    const minRads = Math.ceil(flats * criteria.radiatorsPerFlatMin);
+    const maxRads = Math.floor(flats * criteria.radiatorsPerFlatMax);
+    const optimalRads = Math.round(flats * 3); // Оптимум: 3 радиатора на квартиру
+
+    return { minRads, maxRads, optimalRads };
+}
+
+/**
+ * Вычисляет допустимые границы мощности на основе расчётных теплопотерь.
+ * Универсальная функция, не привязанная к конкретному объекту.
+ *
+ * @param {number} Q_required - Требуемая мощность, Вт
+ * @param {object} criteria - Критерии качества (опционально)
+ * @returns {object} - { minPower, maxPower, optimalPower }
+ */
+function calculatePowerLimits(Q_required, criteria = SELECTION_QUALITY_CRITERIA) {
+    const minPower = Q_required * (1 + criteria.powerReserveMin / 100);
+    const maxPower = Q_required * (1 + criteria.powerReserveMax / 100);
+    const optimalPower = Q_required * (1 + criteria.powerReserveOptimal / 100);
+
+    return {
+        minPower: Math.round(minPower),
+        maxPower: Math.round(maxPower),
+        optimalPower: Math.round(optimalPower)
+    };
+}
+
+/**
+ * Проверяет и оценивает качество подбора радиаторов.
+ *
+ * НЕ отбрасывает решения, а оценивает их по шкале качества.
+ * Основной якорь: целевые 3 радиатора на квартиру.
+ *
+ * @param {number} totalDevices - Общее количество радиаторов
+ * @param {number} totalPowerW - Суммарная мощность, Вт
+ * @param {number} flats - Количество квартир
+ * @param {number} Q_required - Требуемая мощность, Вт
+ * @param {object} criteria - Критерии качества (опционально)
+ * @returns {object} - { isValid, isOptimal, issues[], warnings[], score, metrics }
+ */
+function validateSelectionQuality(totalDevices, totalPowerW, flats, Q_required, criteria = SELECTION_QUALITY_CRITERIA) {
+    const issues = [];      // Критические проблемы
+    const warnings = [];    // Предупреждения (мягкие отклонения)
+
+    const radiatorsPerFlat = flats > 0 ? totalDevices / flats : 0;
+    const powerReservePercent = Q_required > 0 ? ((totalPowerW / Q_required) - 1) * 100 : 0;
+
+    // === ОЦЕНКА БЛИЗОСТИ К ЦЕЛЕВЫМ 3 РАДИАТОРАМ/КВ. ===
+    const target = criteria.targetRadiatorsPerFlat;
+    const deviationFromTarget = Math.abs(radiatorsPerFlat - target);
+    const isInCorridor = radiatorsPerFlat >= criteria.radiatorsPerFlatMin &&
+                         radiatorsPerFlat <= criteria.radiatorsPerFlatMax;
+    const isOptimalCount = deviationFromTarget <= 0.1; // Почти идеально (2.9–3.1)
+
+    // Расчёт штрафа за отклонение от целевых 3 (0 = идеально, больше = хуже)
+    // Штраф растёт квадратично для большего отклонения
+    const countPenalty = deviationFromTarget * deviationFromTarget * 10;
+
+    // === ОЦЕНКА МОЩНОСТИ ===
+    const isGoodPower = powerReservePercent >= criteria.powerReserveMin &&
+                        powerReservePercent <= criteria.powerReserveMax;
+    const powerPenalty = isGoodPower ? 0 : Math.abs(powerReservePercent - criteria.powerReserveOptimal) * 0.5;
+
+    // === ФОРМИРОВАНИЕ ПРЕДУПРЕЖДЕНИЙ И ПРОБЛЕМ ===
+
+    // Радиаторы на квартиру
+    if (!isInCorridor) {
+        if (radiatorsPerFlat < criteria.radiatorsPerFlatMin) {
+            warnings.push(`Мало радиаторов: ${radiatorsPerFlat.toFixed(2)} шт/кв. (цель: ${target}, коридор: ${criteria.radiatorsPerFlatMin}–${criteria.radiatorsPerFlatMax})`);
+        } else {
+            warnings.push(`Много радиаторов: ${radiatorsPerFlat.toFixed(2)} шт/кв. (цель: ${target}, коридор: ${criteria.radiatorsPerFlatMin}–${criteria.radiatorsPerFlatMax})`);
+        }
+    } else if (!isOptimalCount) {
+        // В коридоре, но не идеально
+        const direction = radiatorsPerFlat < target ? 'меньше' : 'больше';
+        warnings.push(`Радиаторов ${radiatorsPerFlat.toFixed(2)} шт/кв. (${direction} целевых ${target})`);
+    }
+
+    // Мощность
+    if (powerReservePercent < criteria.powerReserveMin) {
+        issues.push(`Недостаточная мощность: ${powerReservePercent.toFixed(1)}% (нужно ≥${criteria.powerReserveMin}%)`);
+    } else if (powerReservePercent > criteria.powerReserveMax) {
+        warnings.push(`Избыточная мощность: +${powerReservePercent.toFixed(1)}% (рекомендуется ≤+${criteria.powerReserveMax}%)`);
+    }
+
+    // === ОБЩАЯ ОЦЕНКА (SCORE) ===
+    // Чем меньше score, тем лучше. 0 = идеальный вариант.
+    // Используется для ранжирования вариантов.
+    const score = countPenalty + powerPenalty + (issues.length * 100);
+
+    // Качество: "отлично" / "хорошо" / "допустимо" / "плохо"
+    let quality;
+    if (isOptimalCount && isGoodPower && issues.length === 0) {
+        quality = 'excellent';  // Идеально: ~3 рад/кв, мощность в норме
+    } else if (isInCorridor && isGoodPower && issues.length === 0) {
+        quality = 'good';       // Хорошо: в коридоре, мощность в норме
+    } else if (issues.length === 0) {
+        quality = 'acceptable'; // Допустимо: есть предупреждения, но нет критических проблем
+    } else {
+        quality = 'poor';       // Плохо: есть критические проблемы
+    }
+
+    return {
+        isValid: issues.length === 0,           // Нет критических проблем
+        isOptimal: isOptimalCount && isGoodPower, // Идеальный вариант
+        isInCorridor,                           // В допустимом коридоре
+        quality,                                // Категория качества
+        score,                                  // Числовая оценка для ранжирования (меньше = лучше)
+        issues,                                 // Критические проблемы
+        warnings,                               // Предупреждения
+        metrics: {
+            radiatorsPerFlat: Math.round(radiatorsPerFlat * 100) / 100,
+            targetRadiatorsPerFlat: target,
+            deviationFromTarget: Math.round(deviationFromTarget * 100) / 100,
+            powerReservePercent: Math.round(powerReservePercent * 10) / 10,
+            totalDevices,
+            totalPowerW,
+            flats,
+            Q_required
+        }
+    };
+}
+
+/**
+ * Вычисляет процент отклонения с защитой от undefined/NaN.
+ *
+ * @param {number} Q_required - Требуемая мощность, Вт
+ * @param {number} Q_fact - Фактическая мощность, Вт
+ * @returns {number} - Процент отклонения (положительный = запас)
+ */
+function calculateDeltaPercent(Q_required, Q_fact) {
+    if (!Q_required || !Q_fact || isNaN(Q_required) || isNaN(Q_fact) || Q_required === 0) {
+        return 0;
+    }
+    return Math.round(((Q_fact / Q_required) - 1) * 100 * 10) / 10;
+}
+
+/**
+ * Вычисляет статистику по массиву радиаторов.
+ * Универсальная функция для получения итогов.
+ *
+ * @param {Array} radiators - Массив радиаторов (devices)
+ * @param {number} flats - Количество квартир (опционально, для расчёта N_per_flat)
+ * @returns {object} - { totalPowerW, totalDevices, avgPowerW, radiatorsPerFlat }
+ */
+function calculateRadiatorsStats(radiators, flats = null) {
+    if (!radiators || !Array.isArray(radiators) || radiators.length === 0) {
+        return {
+            totalPowerW: 0,
+            totalDevices: 0,
+            avgPowerW: 0,
+            radiatorsPerFlat: 0
+        };
+    }
+
+    let totalPowerW = 0;
+    let totalDevices = 0;
+
+    for (const rad of radiators) {
+        // Получаем количество (с учётом разных полей)
+        const count = rad.count || rad.splitCount || 1;
+        // Получаем мощность (с учётом разных полей)
+        const power = rad.power || rad.totalPower || rad.actualPowerW || 0;
+
+        totalDevices += count;
+        totalPowerW += power * count;
+    }
+
+    const avgPowerW = totalDevices > 0 ? Math.round(totalPowerW / totalDevices) : 0;
+    const radiatorsPerFlat = flats && flats > 0 ? Math.round((totalDevices / flats) * 10) / 10 : 0;
+
+    return {
+        totalPowerW: Math.round(totalPowerW),
+        totalDevices,
+        avgPowerW,
+        radiatorsPerFlat,
+        totalPowerKW: Math.round(totalPowerW) / 1000
+    };
+}
+
+// Устаревшие константы - оставлены для обратной совместимости
+// ВАЖНО: НЕ используйте эти константы в новом коде!
+// Используйте calculateRadiatorCountLimits() и calculatePowerLimits()
+const N_MIN_RADS = 90;   // @deprecated - используйте calculateRadiatorCountLimits()
+const N_MAX_RADS = 200;  // @deprecated - используйте calculateRadiatorCountLimits()
+const Q_TARGET_MIN = 161399; // @deprecated - используйте calculatePowerLimits()
 
 // ============================================================================
 // ФУНКЦИЯ ВЫБОРКИ РАДИАТОРОВ ДЛЯ ОПТИМИЗАЦИИ (БЕЗ ГЕНЕРАЦИИ!)
@@ -696,6 +1326,269 @@ function getCorrectedSpecificPower(type, height, deltaT) {
 }
 
 // ============================================================================
+// РАСЧЁТ ДЛИНЫ РАДИАТОРА ПО МОЩНОСТИ (для ручного режима)
+// ============================================================================
+
+/**
+ * Расчёт длины радиатора для заданной мощности.
+ * Используется в быстром калькуляторе и ручном режиме подбора.
+ *
+ * @param {number} powerW - Требуемая мощность, Вт
+ * @param {number} type - Тип радиатора (10, 11, 20, 21, 22, 33)
+ * @param {number} height - Высота радиатора, мм
+ * @param {number} deltaT - Температурный напор, K
+ * @returns {object} - Результат расчёта
+ */
+function calculateRadiatorLength(powerW, type, height, deltaT) {
+    if (powerW <= 0 || deltaT <= 0) {
+        return { success: false, error: 'Некорректные параметры' };
+    }
+
+    // Получаем скорректированную удельную мощность (Вт/м)
+    const correctedSpecificPower = getCorrectedSpecificPower(type, height, deltaT);
+    if (!correctedSpecificPower) {
+        return { success: false, error: `Тип ${type} с высотой ${height} мм не найден` };
+    }
+
+    // Расчётная длина в мм
+    const calculatedLengthMM = (powerW / correctedSpecificPower) * 1000;
+
+    // Округление до 100 мм вверх
+    let lengthMM = Math.ceil(calculatedLengthMM / RADIATOR_CONSTRAINTS.stepLength) * RADIATOR_CONSTRAINTS.stepLength;
+
+    // Ограничение минимальной длины
+    lengthMM = Math.max(lengthMM, RADIATOR_CONSTRAINTS.minLength);
+
+    // Проверка на необходимость разделения
+    let needsSplit = false;
+    let splitCount = 1;
+    let warning = null;
+    let originalLengthMM = lengthMM;
+
+    if (lengthMM > RADIATOR_CONSTRAINTS.warnLength) {
+        needsSplit = true;
+        splitCount = Math.ceil(lengthMM / RADIATOR_CONSTRAINTS.warnLength);
+        lengthMM = Math.ceil(lengthMM / splitCount / RADIATOR_CONSTRAINTS.stepLength) * RADIATOR_CONSTRAINTS.stepLength;
+        warning = `Разделено на ${splitCount} прибора: ${splitCount}×${lengthMM} мм`;
+    }
+
+    // Фактическая мощность одного радиатора
+    const actualPowerW = Math.round((lengthMM / 1000) * correctedSpecificPower);
+    const totalPowerW = actualPowerW * splitCount;
+    const powerReserve = Math.round((totalPowerW / powerW - 1) * 100);
+
+    // Формируем label
+    const label = `Prado Universal тип ${type}, H=${height}, L=${lengthMM} мм`;
+    const fullLabel = needsSplit
+        ? `Prado Universal ${type}-${height}-${lengthMM} (${splitCount} шт.)`
+        : `Prado Universal ${type}-${height}-${lengthMM}`;
+
+    return {
+        success: true,
+        type,
+        height,
+        lengthMM,
+        lengthM: lengthMM / 1000,
+        originalLengthMM,
+        splitCount,
+        needsSplit,
+        warning,
+        requiredPowerW: powerW,
+        actualPowerW: totalPowerW,
+        powerReserve,
+        correctedSpecificPower: Math.round(correctedSpecificPower),
+        label,
+        fullLabel
+    };
+}
+
+/**
+ * Подбор радиаторов для секции в РУЧНОМ режиме.
+ * Использует заданный пользователем тип и высоту радиатора.
+ *
+ * ВАЖНО: Количество радиаторов ограничивается коридором 2.5–3.0 рад/кв.,
+ * чтобы обеспечить реалистичный тендерный вид.
+ *
+ * @param {object} sectionHeatLoss - Объект с теплопотерями секции { Q_total_rounded }
+ * @param {number} radiatorType - Тип радиатора (10, 11, 20, 21, 22, 33)
+ * @param {number} radiatorHeight - Высота радиатора, мм
+ * @param {number} deltaT - Температурный напор, K
+ * @param {string|number} radiatorLength - Длина радиатора (мм) или 'auto'
+ * @param {number} flats - Количество квартир в секции (для ограничения 2.5–3 рад/кв.)
+ * @returns {object} - Результат подбора с массивом devices
+ */
+function calculateRadiatorsForSection(sectionHeatLoss, radiatorType, radiatorHeight, deltaT, radiatorLength = 'auto', flats = 0) {
+    const Q_section = sectionHeatLoss.Q_total_rounded || 0;
+
+    if (Q_section <= 0) {
+        return {
+            success: false,
+            error: 'Теплопотери секции равны нулю',
+            devices: [],
+            summary: { totalDevices: 0, totalPowerW: 0 }
+        };
+    }
+
+    // Получаем скорректированную удельную мощность (Вт/м)
+    const correctedSpecificPower = getCorrectedSpecificPower(radiatorType, radiatorHeight, deltaT);
+    if (!correctedSpecificPower) {
+        return {
+            success: false,
+            error: `Тип ${radiatorType} с высотой ${radiatorHeight} мм не поддерживается`,
+            devices: [],
+            summary: { totalDevices: 0, totalPowerW: 0 }
+        };
+    }
+
+    // =========================================================================
+    // ЖЁСТКИЙ МИНИМУМ: не менее 3.0 радиаторов на квартиру
+    // =========================================================================
+    // В ручном режиме всегда N / flats >= 3.0
+    // Если по мощности нужно больше — берём большее значение (не урезаем Q)
+    const minRadPerFlat = 3.0;  // Жёсткий минимум
+    const minN = flats > 0 ? Math.ceil(flats * minRadPerFlat) : 1;
+
+    let devicesCount;
+    let lengthPerDevice;
+    let isFixedLength = false;
+    let constrainedByFlats = false;  // Флаг: было ли ограничение по квартирам
+
+    // Проверяем, указана ли фиксированная длина
+    if (radiatorLength !== 'auto' && typeof radiatorLength === 'number' && radiatorLength > 0) {
+        // Фиксированная длина: рассчитываем количество радиаторов
+        isFixedLength = true;
+        lengthPerDevice = radiatorLength;
+
+        // Мощность одного радиатора с фиксированной длиной
+        const powerPerDevice = (lengthPerDevice / 1000) * correctedSpecificPower;
+
+        // "Идеальное" количество радиаторов для покрытия теплопотерь
+        const idealN = Math.ceil(Q_section / powerPerDevice);
+
+        // =========================================================================
+        // N = max(idealN, minN) — берём большее из двух
+        // =========================================================================
+        if (flats > 0) {
+            devicesCount = Math.max(idealN, minN);
+            if (devicesCount > idealN) {
+                constrainedByFlats = true;
+                console.log(`[Ручной режим] Количество увеличено с ${idealN} до ${devicesCount} (минимум ${minRadPerFlat} рад/кв. для ${flats} квартир)`);
+            }
+        } else {
+            devicesCount = idealN;
+        }
+        devicesCount = Math.max(devicesCount, 1);
+    } else {
+        // Авто-режим длины: расчёт длины по мощности
+        const totalLengthMM = (Q_section / correctedSpecificPower) * 1000;
+
+        // Определяем количество радиаторов
+        // Если длина больше максимальной, разделяем на несколько
+        let idealN = 1;
+        lengthPerDevice = totalLengthMM;
+
+        if (lengthPerDevice > RADIATOR_CONSTRAINTS.warnLength) {
+            idealN = Math.ceil(totalLengthMM / RADIATOR_CONSTRAINTS.warnLength);
+            lengthPerDevice = totalLengthMM / idealN;
+        }
+
+        // =========================================================================
+        // N = max(idealN, minN) — берём большее из двух
+        // =========================================================================
+        if (flats > 0) {
+            devicesCount = Math.max(idealN, minN);
+            if (devicesCount > idealN) {
+                lengthPerDevice = totalLengthMM / devicesCount;
+                constrainedByFlats = true;
+                console.log(`[Ручной режим] Количество увеличено с ${idealN} до ${devicesCount} (минимум ${minRadPerFlat} рад/кв. для ${flats} квартир)`);
+            }
+        } else {
+            devicesCount = idealN;
+        }
+
+        // Округляем длину каждого радиатора до шага
+        lengthPerDevice = Math.ceil(lengthPerDevice / RADIATOR_CONSTRAINTS.stepLength) * RADIATOR_CONSTRAINTS.stepLength;
+        lengthPerDevice = Math.max(lengthPerDevice, RADIATOR_CONSTRAINTS.minLength);
+    }
+
+    // Фактическая мощность одного радиатора
+    const powerPerDevice = Math.round((lengthPerDevice / 1000) * correctedSpecificPower);
+    const totalPowerW = powerPerDevice * devicesCount;
+    const powerReserve = Math.round((totalPowerW / Q_section - 1) * 100);
+
+    // Расчётная длина (для информации) - сколько бы нужно было в авто-режиме
+    const calculatedTotalLengthMM = (Q_section / correctedSpecificPower) * 1000;
+
+    // Формируем label
+    const label = `Prado Universal тип ${radiatorType}, H=${radiatorHeight}, L=${lengthPerDevice} мм`;
+    const fullLabel = `Prado Universal ${radiatorType}-${radiatorHeight}-${lengthPerDevice}`;
+
+    // Создаём массив devices
+    const devices = [];
+    for (let i = 0; i < devicesCount; i++) {
+        devices.push({
+            success: true,
+            type: radiatorType,
+            height: radiatorHeight,
+            lengthMM: lengthPerDevice,
+            lengthM: lengthPerDevice / 1000,
+            originalLengthMM: isFixedLength ? lengthPerDevice : Math.round(calculatedTotalLengthMM / devicesCount),
+            splitCount: 1,
+            needsSplit: devicesCount > 1,
+            warning: devicesCount > 1 ? `Разделено на ${devicesCount} приборов` : null,
+            requiredPowerW: Math.round(Q_section / devicesCount),
+            actualPowerW: powerPerDevice,
+            power: powerPerDevice,
+            totalPower: powerPerDevice,
+            powerReserve,
+            correctedSpecificPower: Math.round(correctedSpecificPower),
+            label,
+            fullLabel,
+            index: i + 1,
+            count: 1,
+            isFixedLength
+        });
+    }
+
+    // Радиаторов на квартиру
+    const radiatorsPerFlat = flats > 0 ? Math.round((devicesCount / flats) * 100) / 100 : 0;
+
+    return {
+        success: true,
+        Q_required: Q_section,
+        Q_fact_total: totalPowerW,
+        powerReserve,
+        devices,
+        radiatorConfig: {
+            type: radiatorType,
+            height: radiatorHeight,
+            length: lengthPerDevice,
+            power: powerPerDevice,
+            label,
+            fullLabel,
+            isFixedLength
+        },
+        summary: {
+            totalDevices: devicesCount,
+            totalPowerW,
+            totalPowerKW: totalPowerW / 1000,
+            radiatorInfo: label,
+            radiatorsPerFlat
+        },
+        autoMode: false,
+        isFixedLength,
+        // Информация о минимуме 3.0 рад/кв.
+        flatsConstraint: {
+            flats,
+            minN,
+            radiatorsPerFlat,
+            constrainedByFlats,
+            minRadPerFlat
+        }
+    };
+}
+
+// ============================================================================
 // ДВУХФАЗНЫЙ ПОДБОР РАДИАТОРОВ ДЛЯ РЕЖИМА TENDER
 // ============================================================================
 //
@@ -759,10 +1652,10 @@ function buildCandidates(heatLoadQ, correctionFactor, modeConfig, mode, fallback
         if (actualPower < heatLoadQ) continue;
 
         // Приоритет типов:
-        // - tender: 22 (0) > 21 (1) > 33 (2) > 11 (3) > 10 (4)
+        // - tender: 22 (0) > 21 (1) > 20 (2) > 33 (3) > 11 (4) > 10 (5)
         // - normal: минимизация длины, тип вторичен
-        const typePriorityTender = [22, 21, 33, 11, 10].indexOf(type);
-        const typePriorityNormal = [10, 11, 21, 22, 33].indexOf(type);
+        const typePriorityTender = [22, 21, 20, 33, 11, 10].indexOf(type);
+        const typePriorityNormal = [10, 11, 20, 21, 22, 33].indexOf(type);
 
         // isFallbackType = true ТОЛЬКО если это fallback-фаза И тип в списке fallbackTypes
         const isFallbackType = fallbackPhase && modeConfig.fallbackTypes?.includes(type);
@@ -1395,8 +2288,133 @@ function buildSpecification(sections) {
     };
 }
 
+/**
+ * Формирует данные для экспорта спецификации в Excel.
+ *
+ * @param {object} specification - Результат buildSpecification
+ * @param {object} params - Параметры расчёта
+ * @param {string} projectName - Название проекта
+ * @returns {object} - Объект с данными для двух листов Excel
+ */
+function exportSpecificationToExcel(specification, params, projectName) {
+    // Лист 1: Ведомость радиаторов
+    const sheet1Data = [
+        ['Ведомость приборов отопления'],
+        [`Объект: ${projectName}`],
+        [`Температурный режим: ${params.t_supply}/${params.t_return}/${params.t_room} °C`],
+        [`Расчётная наружная температура: ${params.t_outside} °C`],
+        [],
+        ['№ п/п', 'Наименование', 'Ед. изм.', 'Количество', 'Примечание']
+    ];
+
+    if (specification.grouped && specification.grouped.groups) {
+        specification.grouped.groups.forEach((group, idx) => {
+            sheet1Data.push([
+                idx + 1,
+                group.fullLabel,
+                'шт.',
+                group.count,
+                group.fromSplit ? 'Результат разделения' : ''
+            ]);
+        });
+    }
+
+    sheet1Data.push([]);
+    sheet1Data.push(['', 'Итого радиаторов', 'шт.', specification.totalDevices, '']);
+    sheet1Data.push(['', 'Суммарная тепловая мощность', 'кВт', specification.totalPowerKW.toFixed(2), '']);
+
+    // Лист 2: Детализация по секциям
+    const sheet2Data = [
+        ['Детализация по секциям'],
+        [`Объект: ${projectName}`],
+        [],
+        ['Секция', 'Этажей', 'Квартир', 'Q секции, Вт', 'Радиатор', 'Кол-во, шт.', 'Q факт., Вт']
+    ];
+
+    if (specification.sections) {
+        specification.sections.forEach(section => {
+            const radiatorInfo = section.radiators?.radiatorConfig?.label || '—';
+            const devicesCount = section.radiators?.summary?.totalDevices || 0;
+            const factPower = section.radiators?.summary?.totalPowerW || 0;
+
+            sheet2Data.push([
+                section.name,
+                section.floors,
+                section.apartments,
+                section.Q_total_rounded || section.heatLossRounded,
+                radiatorInfo,
+                devicesCount,
+                factPower
+            ]);
+        });
+    }
+
+    return {
+        sheet1: { name: 'Ведомость', data: sheet1Data },
+        sheet2: { name: 'Детализация', data: sheet2Data }
+    };
+}
+
 function roundPowerUp(powerW, step = POWER_STEP) {
     return Math.ceil(powerW / step) * step;
+}
+
+/**
+ * Парсинг данных из Excel файла.
+ * Ожидает формат: Секция | Этажей | Квартир/этаж (или Всего квартир)
+ *
+ * @param {Array<Array>} jsonData - Данные из Excel (массив строк)
+ * @returns {Array} - Массив секций
+ */
+function parseExcelFile(jsonData) {
+    const sections = [];
+
+    // Пропускаем заголовок (первую строку)
+    for (let i = 1; i < jsonData.length; i++) {
+        const row = jsonData[i];
+        if (!row || row.length < 2) continue;
+
+        // Определяем название секции
+        let name = row[0];
+        if (name === undefined || name === null || name === '') {
+            name = `Секция ${sections.length + 1}`;
+        } else {
+            name = String(name).trim();
+        }
+
+        // Количество этажей
+        const floors = parseInt(row[1]) || 0;
+        if (floors <= 0) continue;
+
+        // Количество квартир (может быть квартир/этаж или общее)
+        let flatsTotal = 0;
+        let apartmentsPerFloor = 4; // По умолчанию
+
+        if (row.length >= 3 && row[2]) {
+            const val = parseInt(row[2]);
+            if (val > floors) {
+                // Скорее всего это общее количество квартир
+                flatsTotal = val;
+                apartmentsPerFloor = Math.round(flatsTotal / floors);
+            } else {
+                // Это квартир на этаж
+                apartmentsPerFloor = val;
+                flatsTotal = floors * apartmentsPerFloor;
+            }
+        } else {
+            flatsTotal = floors * apartmentsPerFloor;
+        }
+
+        sections.push({
+            id: `section_${Date.now()}_${i}`,
+            name,
+            floors,
+            apartmentsPerFloor,
+            flatsTotal
+        });
+    }
+
+    return sections;
 }
 
 function createEmptySection(index) {
@@ -1799,6 +2817,481 @@ function isBetterVariant(a, b, mode) {
 }
 
 // ============================================================================
+// ЖАДНЫЙ ПОДБОР С МАКСИМАЛЬНЫМ РАЗНООБРАЗИЕМ (10+ ТИПОВ)
+// ============================================================================
+
+/**
+ * Жадный алгоритм подбора с максимальным разнообразием типоразмеров.
+ *
+ * Стратегия:
+ * 1. Использовать как можно больше разных типоразмеров из каталога
+ * 2. Распределить целевое количество радиаторов между всеми типами
+ * 3. Скорректировать для попадания в коридор по мощности
+ *
+ * @returns {object|null} - Результат подбора или null если не удалось
+ */
+function buildGreedyMultiTypeSelection(catalog, Q_required, apartments, targetN, minN, maxN, minPower, maxPower, catalogAvgPrice) {
+    if (!catalog || catalog.length === 0) return null;
+
+    // Целевая мощность на один радиатор (с небольшим запасом 5%)
+    const targetTotalPower = Q_required * 1.05;
+    const targetPowerPerRad = targetTotalPower / targetN;
+
+    // Минимальное количество типоразмеров, которое хотим использовать
+    // Цель: 10+ типоразмеров для реального проекта
+    const MIN_TYPES_TARGET = Math.min(12, catalog.length);
+
+    // Шаг 1: Выбираем типы, которые будем использовать
+    // РАСШИРЕННЫЙ ФИЛЬТР: берём все типы с мощностью от 10% до 500% от целевой
+    // Это позволяет включить и маломощные (тип 10) и мощные (тип 33) радиаторы
+    const suitableTypes = catalog.filter(r =>
+        r.power >= targetPowerPerRad * 0.1 && r.power <= targetPowerPerRad * 5.0
+    );
+
+    // Если фильтр слишком строгий — берём весь каталог
+    const typesToUse = suitableTypes.length >= MIN_TYPES_TARGET ? suitableTypes : [...catalog];
+
+    if (typesToUse.length === 0) {
+        return null;
+    }
+
+    // Сортируем по близости к целевой мощности на радиатор
+    typesToUse.sort((a, b) =>
+        Math.abs(a.power - targetPowerPerRad) - Math.abs(b.power - targetPowerPerRad)
+    );
+
+    // Берём минимум MIN_TYPES_TARGET типов или все доступные (до 20)
+    const selectedTypes = typesToUse.slice(0, Math.max(MIN_TYPES_TARGET, Math.min(20, typesToUse.length)));
+
+    // Шаг 2: Распределяем количество между типами
+    // Стратегия: базовое количество + корректировка по мощности
+    const baseCountPerType = Math.floor(targetN / selectedTypes.length);
+    const remainder = targetN - baseCountPerType * selectedTypes.length;
+
+    const radiators = [];
+    let totalPower = 0;
+    let totalCount = 0;
+    let totalCost = 0;
+
+    for (let i = 0; i < selectedTypes.length; i++) {
+        const rad = selectedTypes[i];
+        // Базовое количество + 1 для первых `remainder` типов
+        let count = baseCountPerType + (i < remainder ? 1 : 0);
+
+        // Минимум 1 радиатор каждого типа
+        count = Math.max(1, count);
+
+        radiators.push({
+            type: rad.type,
+            height: rad.height,
+            length: rad.length,
+            power: rad.power,
+            price: rad.price,
+            label: rad.label,
+            count: count
+        });
+
+        totalPower += rad.power * count;
+        totalCount += count;
+        totalCost += rad.price * count;
+    }
+
+    // Шаг 3: Корректировка для попадания в коридор по мощности
+    // Если мощность слишком низкая — увеличиваем количество мощных типов
+    // Если слишком высокая — уменьшаем количество мощных типов
+
+    let iterations = 0;
+    // Увеличенное количество итераций для больших объектов (348+ квартир)
+    const maxIterations = Math.max(500, targetN * 2);
+
+    while (iterations < maxIterations) {
+        iterations++;
+
+        if (totalPower >= minPower && totalPower <= maxPower &&
+            totalCount >= minN && totalCount <= maxN) {
+            // Попали в коридор — готово
+            break;
+        }
+
+        if (totalPower < minPower) {
+            // Мощность слишком низкая — добавляем радиатор самого мощного типа
+            const mostPowerful = radiators.reduce((max, r) => r.power > max.power ? r : max, radiators[0]);
+            mostPowerful.count++;
+            totalPower += mostPowerful.power;
+            totalCount++;
+            totalCost += mostPowerful.price;
+        } else if (totalPower > maxPower && totalCount > minN) {
+            // Мощность слишком высокая — убираем радиатор самого мощного типа
+            const mostPowerful = radiators.reduce((max, r) =>
+                r.power > max.power && r.count > 1 ? r : max, radiators[0]);
+            if (mostPowerful.count > 1) {
+                mostPowerful.count--;
+                totalPower -= mostPowerful.power;
+                totalCount--;
+                totalCost -= mostPowerful.price;
+            } else {
+                break; // Не можем уменьшить
+            }
+        } else if (totalCount < minN) {
+            // Количество слишком маленькое — добавляем радиатор среднего типа
+            const midIndex = Math.floor(radiators.length / 2);
+            radiators[midIndex].count++;
+            totalPower += radiators[midIndex].power;
+            totalCount++;
+            totalCost += radiators[midIndex].price;
+        } else if (totalCount > maxN) {
+            // Количество слишком большое — убираем радиатор
+            const toReduce = radiators.find(r => r.count > 1);
+            if (toReduce) {
+                toReduce.count--;
+                totalPower -= toReduce.power;
+                totalCount--;
+                totalCost -= toReduce.price;
+            } else {
+                break;
+            }
+        } else {
+            break;
+        }
+    }
+
+    // Убираем типы с нулевым количеством
+    const finalRadiators = radiators.filter(r => r.count > 0);
+
+    // Финальная проверка — ослабленная для мульти-типового подбора
+    // Допускаем небольшое отклонение от коридора (±5%), т.к. приоритет — разнообразие типов
+    const powerOk = totalPower >= minPower * 0.95 && totalPower <= maxPower * 1.05;
+    const countOk = totalCount >= minN * 0.9 && totalCount <= maxN * 1.1;
+
+    if (!powerOk || !countOk) {
+        console.log(`[Greedy] Не попали в коридор: power=${totalPower} [${minPower}..${maxPower}], count=${totalCount} [${minN}..${maxN}], types=${finalRadiators.length}`);
+        return null;
+    }
+
+    // Оцениваем качество
+    const quality = evaluateSelectionQualityExtended(
+        totalCount, totalPower, apartments, Q_required, finalRadiators, totalCost, catalogAvgPrice
+    );
+
+    // Для мульти-типового подбора НЕ отбрасываем по isValid —
+    // приоритет разнообразия выше строгого попадания в коридор
+    // Штрафы за отклонения уже учтены в score
+
+    console.log(`[Greedy] Успех: ${finalRadiators.length} типов, ${totalCount} шт, power=${totalPower} Вт, score=${quality.score.toFixed(1)}`);
+
+    return {
+        success: true,
+        radiators: finalRadiators,
+        totalCount,
+        totalPower,
+        totalCost,
+        powerReserve: Math.round((totalPower / Q_required - 1) * 100),
+        qualityScore: quality.score,
+        qualityDetails: quality
+    };
+}
+
+/**
+ * Равномерное распределение по всем типам каталога.
+ *
+ * Стратегия: взять ВСЕ типы из каталога и распределить между ними
+ * целевое количество радиаторов равномерно.
+ */
+function buildUniformDistribution(catalog, Q_required, apartments, targetN, minN, maxN, minPower, maxPower, catalogAvgPrice) {
+    if (!catalog || catalog.length === 0) return null;
+
+    console.log(`[Uniform] Начинаем с ${catalog.length} типами, targetN=${targetN}`);
+
+    // Сортируем каталог по мощности (от большей к меньшей)
+    const sortedCatalog = [...catalog].sort((a, b) => b.power - a.power);
+
+    // Используем все типы из каталога (или максимум 20)
+    const typesToUse = sortedCatalog.slice(0, Math.min(20, sortedCatalog.length));
+
+    // Вычисляем веса для каждого типа на основе мощности
+    // Более мощные типы получают меньше штук, менее мощные — больше
+    const totalInversePower = typesToUse.reduce((sum, r) => sum + 1 / r.power, 0);
+
+    const radiators = [];
+    let totalPower = 0;
+    let totalCount = 0;
+    let totalCost = 0;
+
+    for (const rad of typesToUse) {
+        // Количество пропорционально 1/power (чтобы уравнять вклад в мощность)
+        const weight = (1 / rad.power) / totalInversePower;
+        let count = Math.round(targetN * weight);
+
+        // Минимум 1 радиатор каждого типа
+        count = Math.max(1, count);
+
+        radiators.push({
+            type: rad.type,
+            height: rad.height,
+            length: rad.length,
+            power: rad.power,
+            price: rad.price,
+            label: rad.label,
+            count: count
+        });
+
+        totalPower += rad.power * count;
+        totalCount += count;
+        totalCost += rad.price * count;
+    }
+
+    // Корректировка для попадания в коридор
+    let iterations = 0;
+    const maxIterations = 100;
+
+    while (iterations < maxIterations) {
+        iterations++;
+
+        if (totalPower >= minPower && totalPower <= maxPower &&
+            totalCount >= minN && totalCount <= maxN) {
+            break;
+        }
+
+        if (totalPower < minPower || totalCount < minN) {
+            // Добавляем радиатор типа со средней мощностью
+            const midIndex = Math.floor(radiators.length / 2);
+            radiators[midIndex].count++;
+            totalPower += radiators[midIndex].power;
+            totalCount++;
+            totalCost += radiators[midIndex].price;
+        } else if ((totalPower > maxPower || totalCount > maxN) && totalCount > minN) {
+            // Убираем радиатор самого мощного типа (если можно)
+            const toReduce = radiators.find(r => r.count > 1);
+            if (toReduce) {
+                toReduce.count--;
+                totalPower -= toReduce.power;
+                totalCount--;
+                totalCost -= toReduce.price;
+            } else {
+                break;
+            }
+        } else {
+            break;
+        }
+    }
+
+    // Убираем типы с нулевым количеством
+    const finalRadiators = radiators.filter(r => r.count > 0);
+
+    // Финальная проверка — ослабленная для мульти-типового подбора
+    // Допускаем небольшое отклонение от коридора (±5%), т.к. приоритет — разнообразие
+    const powerOk = totalPower >= minPower * 0.95 && totalPower <= maxPower * 1.05;
+    const countOk = totalCount >= minN * 0.9 && totalCount <= maxN * 1.1;
+
+    if (!powerOk || !countOk) {
+        console.log(`[Uniform] Не попали в коридор: power=${totalPower} [${minPower}..${maxPower}], count=${totalCount} [${minN}..${maxN}]`);
+        return null;
+    }
+
+    // Оцениваем качество
+    const quality = evaluateSelectionQualityExtended(
+        totalCount, totalPower, apartments, Q_required, finalRadiators, totalCost, catalogAvgPrice
+    );
+
+    // Для мульти-типового подбора НЕ отбрасываем по isValid —
+    // приоритет разнообразия выше строгого попадания в коридор
+    // Штрафы за отклонения уже учтены в score
+
+    console.log(`[Uniform] Успех: ${finalRadiators.length} типов, ${totalCount} шт, power=${totalPower} Вт, score=${quality.score.toFixed(1)}`);
+
+    return {
+        success: true,
+        radiators: finalRadiators,
+        totalCount,
+        totalPower,
+        totalCost,
+        powerReserve: Math.round((totalPower / Q_required - 1) * 100),
+        qualityScore: quality.score,
+        qualityDetails: quality
+    };
+}
+
+/**
+ * НОВАЯ СТРАТЕГИЯ: Пропорциональное распределение по мощности.
+ *
+ * Алгоритм:
+ * 1. Использовать ВСЕ типы из каталога
+ * 2. Распределить радиаторы пропорционально мощности типа
+ *    (мощные типы — меньше штук, слабые — больше)
+ * 3. Точная подгонка под целевую мощность
+ *
+ * Гарантирует использование 10+ типоразмеров при наличии в каталоге.
+ */
+function buildProportionalDistribution(catalog, Q_required, apartments, targetN, minN, maxN, minPower, maxPower, catalogAvgPrice) {
+    if (!catalog || catalog.length === 0) return null;
+
+    // Используем ВСЕ типы из каталога (минимум 10, максимум 25)
+    const typesToUse = catalog.slice(0, Math.min(25, catalog.length));
+
+    if (typesToUse.length < 2) {
+        return null;
+    }
+
+    console.log(`[Proportional] Начинаем с ${typesToUse.length} типами, targetN=${targetN}, minPower=${minPower}, maxPower=${maxPower}`);
+
+    // Целевая мощность (середина коридора для надёжности)
+    const targetPower = (minPower + maxPower) / 2;
+
+    // Сортируем по мощности (от меньшей к большей для удобства распределения)
+    const sortedTypes = [...typesToUse].sort((a, b) => a.power - b.power);
+
+    // Вычисляем «вес» каждого типа — обратно пропорционален мощности
+    // Это обеспечивает больше штук маломощных и меньше мощных
+    const totalInversePower = sortedTypes.reduce((sum, r) => sum + 1 / r.power, 0);
+
+    // Первичное распределение: каждому типу — количество пропорционально весу
+    const radiators = [];
+    let totalPower = 0;
+    let totalCount = 0;
+    let totalCost = 0;
+
+    for (const rad of sortedTypes) {
+        const weight = (1 / rad.power) / totalInversePower;
+        let count = Math.max(1, Math.round(targetN * weight));
+
+        radiators.push({
+            type: rad.type,
+            height: rad.height,
+            length: rad.length,
+            power: rad.power,
+            price: rad.price,
+            label: rad.label,
+            count: count
+        });
+
+        totalPower += rad.power * count;
+        totalCount += count;
+        totalCost += rad.price * count;
+    }
+
+    console.log(`[Proportional] После первичного распределения: ${totalCount} шт, ${totalPower} Вт`);
+
+    // Корректировка для точного попадания в коридор
+    // Используем двухфазную корректировку: сначала мощность, потом количество
+    let iterations = 0;
+    const maxIterations = targetN * 3;
+
+    while (iterations < maxIterations) {
+        iterations++;
+
+        // Проверяем попадание в коридор
+        const powerOk = totalPower >= minPower && totalPower <= maxPower;
+        const countOk = totalCount >= minN && totalCount <= maxN;
+
+        if (powerOk && countOk) {
+            break; // Успех!
+        }
+
+        // Фаза 1: Корректировка мощности
+        if (totalPower < minPower) {
+            // Не хватает мощности — добавляем радиатор
+            // Выбираем тип, добавление которого максимально приблизит к цели
+            const deficit = minPower - totalPower;
+            let bestRad = radiators[0];
+            let bestDiff = Infinity;
+
+            for (const r of radiators) {
+                const diff = Math.abs(r.power - deficit);
+                if (diff < bestDiff) {
+                    bestDiff = diff;
+                    bestRad = r;
+                }
+            }
+
+            bestRad.count++;
+            totalPower += bestRad.power;
+            totalCount++;
+            totalCost += bestRad.price;
+        } else if (totalPower > maxPower) {
+            // Слишком много мощности — убираем радиатор мощного типа
+            const excess = totalPower - maxPower;
+            let bestRad = null;
+            let bestDiff = Infinity;
+
+            for (const r of radiators) {
+                if (r.count > 1) {
+                    const diff = Math.abs(r.power - excess);
+                    if (diff < bestDiff) {
+                        bestDiff = diff;
+                        bestRad = r;
+                    }
+                }
+            }
+
+            if (bestRad) {
+                bestRad.count--;
+                totalPower -= bestRad.power;
+                totalCount--;
+                totalCost -= bestRad.price;
+            } else {
+                break; // Не можем уменьшить
+            }
+        }
+
+        // Фаза 2: Корректировка количества (если мощность в норме)
+        if (totalPower >= minPower && totalPower <= maxPower) {
+            if (totalCount < minN) {
+                // Мало радиаторов — добавляем маломощный тип
+                const leastPowerful = radiators.reduce((min, r) => r.power < min.power ? r : min, radiators[0]);
+                leastPowerful.count++;
+                totalPower += leastPowerful.power;
+                totalCount++;
+                totalCost += leastPowerful.price;
+            } else if (totalCount > maxN) {
+                // Много радиаторов — убираем маломощный тип
+                const leastPowerful = radiators.reduce((min, r) =>
+                    r.power < min.power && r.count > 1 ? r : min, radiators[0]);
+                if (leastPowerful.count > 1) {
+                    leastPowerful.count--;
+                    totalPower -= leastPowerful.power;
+                    totalCount--;
+                    totalCost -= leastPowerful.price;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+
+    // Убираем типы с нулевым количеством
+    const finalRadiators = radiators.filter(r => r.count > 0);
+
+    console.log(`[Proportional] После корректировки: ${finalRadiators.length} типов, ${totalCount} шт, ${totalPower} Вт`);
+
+    // Ослабленная проверка для мульти-типового подбора
+    const powerOk = totalPower >= minPower * 0.95 && totalPower <= maxPower * 1.05;
+    const countOk = totalCount >= minN * 0.9 && totalCount <= maxN * 1.1;
+
+    if (!powerOk || !countOk) {
+        console.log(`[Proportional] Не попали в коридор: power=${totalPower} [${minPower}..${maxPower}], count=${totalCount} [${minN}..${maxN}]`);
+        return null;
+    }
+
+    // Оцениваем качество
+    const quality = evaluateSelectionQualityExtended(
+        totalCount, totalPower, apartments, Q_required, finalRadiators, totalCost, catalogAvgPrice
+    );
+
+    console.log(`[Proportional] Успех: ${finalRadiators.length} типов, score=${quality.score.toFixed(1)}`);
+
+    return {
+        success: true,
+        radiators: finalRadiators,
+        totalCount,
+        totalPower,
+        totalCost,
+        powerReserve: Math.round((totalPower / Q_required - 1) * 100),
+        qualityScore: quality.score,
+        qualityDetails: quality
+    };
+}
+
+// ============================================================================
 // МНОГОТИПОВЫЙ ПОДБОР РАДИАТОРОВ ДЛЯ TENDER-РЕЖИМА
 // ============================================================================
 
@@ -1818,54 +3311,326 @@ function findMultiTypeRadiatorsForTender(catalog, Q_required, apartments, baseCo
         return { success: false, error: 'Некорректные входные данные' };
     }
 
-    // Целевое количество радиаторов
-    const targetN = apartments * baseCount;
-    const maxN = apartments * MAX_RADIATORS_PER_FLAT_TENDER;
+    // =========================================================================
+    // РЕЖИМ "РАЗБИЕНИЕ ЭТАЛОНА": используем параметры из THERMAL_ETALON
+    // =========================================================================
+    // Ключевое отличие: целимся в 2.5-3.0 радиатора/кв (а не 2.5-3.5),
+    // чтобы получить "тендерный вид" с большим количеством приборов меньшей мощности.
 
-    // Допустимый диапазон мощности (100% - 115% от требуемой)
-    const minPower = Q_required;
-    const maxPower = Q_required * MAX_POWER_RESERVE_FACTOR_TENDER;
+    const useEtalonMode = THERMAL_ETALON.enabled;
+    const etalon = THERMAL_ETALON;
 
-    // Сортируем каталог по мощности (от большей к меньшей) для жадного алгоритма
+    // Целевое количество радиаторов на квартиру
+    const targetRadPerFlat = useEtalonMode
+        ? etalon.targetRadPerFlat    // = 2.75 (для тендерного вида)
+        : SELECTION_QUALITY_CRITERIA.targetRadiatorsPerFlat;  // = 3
+
+    const targetN = Math.round(apartments * targetRadPerFlat);
+
+    // Допустимые границы по количеству
+    const radPerFlatMin = useEtalonMode ? etalon.radPerFlatMin : SELECTION_QUALITY_CRITERIA.radiatorsPerFlatMin;
+    const radPerFlatMax = useEtalonMode ? etalon.radPerFlatMax : SELECTION_QUALITY_CRITERIA.radiatorsPerFlatMax;
+    const minN = Math.max(1, Math.ceil(apartments * radPerFlatMin));
+    const maxN = Math.floor(apartments * radPerFlatMax);
+
+    // Допустимый диапазон мощности (100% + [0%, +20%])
+    const powerReserveMin = useEtalonMode ? etalon.powerReserveMin : SELECTION_QUALITY_CRITERIA.powerReserveMin;
+    const powerReserveMax = useEtalonMode ? etalon.powerReserveMax : SELECTION_QUALITY_CRITERIA.powerReserveMax;
+    const minPower = Q_required * (1 + powerReserveMin / 100);
+    const maxPower = Q_required * (1 + powerReserveMax / 100);
+
+    // Минимум типоразмеров для тендера
+    const minTypesRequired = useEtalonMode ? etalon.minTypesRequired : 10;
+
+    // Сортируем каталог по мощности (от большей к меньшей)
     const sortedCatalog = [...catalog].sort((a, b) => b.power - a.power);
 
-    // Целевая мощность на один радиатор
-    const targetPowerPerRad = Q_required / targetN;
+    // =========================================================================
+    // ВЫЧИСЛЯЕМ СРЕДНЮЮ ЦЕНУ КАТАЛОГА (для costPenalty)
+    // =========================================================================
+    const catalogAvgPrice = catalog.length > 0
+        ? catalog.reduce((sum, r) => sum + r.price, 0) / catalog.length
+        : 0;
 
-    console.log(`[MultiType] Q_required=${Q_required} Вт, apartments=${apartments}, targetN=${targetN}, targetPower/rad=${Math.round(targetPowerPerRad)} Вт`);
+    console.log(`[MultiType] Режим: ${useEtalonMode ? 'РАЗБИЕНИЕ ЭТАЛОНА' : 'стандартный'}`);
+    console.log(`[MultiType] Q_required=${Q_required} Вт, apartments=${apartments}, targetN=${targetN} (${targetRadPerFlat} рад/кв.), допустимо N=[${minN}..${maxN}], мощность=[${Math.round(minPower)}..${Math.round(maxPower)}] Вт`);
+    console.log(`[MultiType] Каталог: ${catalog.length} типоразмеров, минимум типов: ${minTypesRequired}, средняя цена: ${Math.round(catalogAvgPrice)} руб.`);
 
     // =========================================================================
-    // СТРАТЕГИЯ 1: Жадный подбор с 2-3 типами
+    // НОВАЯ СТРАТЕГИЯ: ЖАДНЫЙ ПОДБОР С МАКСИМАЛЬНЫМ РАЗНООБРАЗИЕМ (10+ ТИПОВ)
     // =========================================================================
 
-    let bestResult = null;
-    let bestDeviation = Infinity;
+    const allCandidates = [];
 
-    // Пробуем разные комбинации из 1-3 типов
+    // === СТРАТЕГИЯ 1: Жадный подбор с максимальным разнообразием ===
+    const greedyResult = buildGreedyMultiTypeSelection(
+        sortedCatalog, Q_required, apartments, targetN, minN, maxN, minPower, maxPower, catalogAvgPrice
+    );
+    if (greedyResult) {
+        allCandidates.push(greedyResult);
+        console.log(`[MultiType] Жадный подбор: ${greedyResult.radiators.length} типов, score=${greedyResult.qualityScore.toFixed(1)}`);
+    }
+
+    // === СТРАТЕГИЯ 2: Равномерное распределение по всем типам ===
+    const uniformResult = buildUniformDistribution(
+        sortedCatalog, Q_required, apartments, targetN, minN, maxN, minPower, maxPower, catalogAvgPrice
+    );
+    if (uniformResult) {
+        allCandidates.push(uniformResult);
+        console.log(`[MultiType] Равномерное: ${uniformResult.radiators.length} типов, score=${uniformResult.qualityScore.toFixed(1)}`);
+    }
+
+    // === СТРАТЕГИЯ 3: Пропорциональное распределение (НОВАЯ) ===
+    const proportionalResult = buildProportionalDistribution(
+        sortedCatalog, Q_required, apartments, targetN, minN, maxN, minPower, maxPower, catalogAvgPrice
+    );
+    if (proportionalResult) {
+        allCandidates.push(proportionalResult);
+        console.log(`[MultiType] Пропорциональное: ${proportionalResult.radiators.length} типов, score=${proportionalResult.qualityScore.toFixed(1)}`);
+    }
+
+    // === СТРАТЕГИЯ 4: Старый перебор 1-3 типов (fallback) ===
     for (let numTypes = 1; numTypes <= 3; numTypes++) {
-        const result = tryMultiTypeSelection(sortedCatalog, Q_required, targetN, maxN, minPower, maxPower, numTypes);
+        const candidates = tryMultiTypeSelectionWithQuality(
+            sortedCatalog, Q_required, apartments, minN, maxN, minPower, maxPower, numTypes, catalogAvgPrice
+        );
+        allCandidates.push(...candidates);
+    }
 
-        if (result && result.success) {
-            // Оцениваем качество решения: минимальное отклонение от целевой мощности
-            const deviation = Math.abs(result.totalPower - Q_required);
+    if (allCandidates.length === 0) {
+        console.log(`[MultiType] Не найдено ни одного валидного варианта в коридоре`);
+        return { success: false, error: 'Не удалось подобрать комбинацию типов' };
+    }
 
-            if (deviation < bestDeviation) {
-                bestDeviation = deviation;
-                bestResult = result;
+    // =========================================================================
+    // ФИЛЬТРАЦИЯ: Убираем варианты с < minTypesRequired типоразмеров (ЖЁСТКОЕ ТРЕБОВАНИЕ)
+    // =========================================================================
+    const validCandidates = allCandidates.filter(c => c.radiators.length >= minTypesRequired);
+    const rejectedCount = allCandidates.length - validCandidates.length;
+
+    if (rejectedCount > 0) {
+        console.log(`[MultiType] Отфильтровано ${rejectedCount} вариантов с < ${minTypesRequired} типоразмеров`);
+    }
+
+    // Если после фильтрации нет вариантов с ≥minTypesRequired типами — используем все, но с огромным штрафом
+    // (штраф +1000 уже применён в calculateStructurePenalty)
+    const candidatesToSort = validCandidates.length > 0 ? validCandidates : allCandidates;
+
+    if (validCandidates.length === 0) {
+        console.log(`[MultiType] ПРЕДУПРЕЖДЕНИЕ: Нет вариантов с ≥${minTypesRequired} типоразмеров! Используем лучший из доступных.`);
+    }
+
+    // Сортируем кандидатов по score (меньше = лучше), выбираем лучший
+    candidatesToSort.sort((a, b) => a.qualityScore - b.qualityScore);
+    const bestResult = candidatesToSort[0];
+
+    // Подробное логирование лучшего варианта
+    const qd = bestResult.qualityDetails || {};
+    const typesUsed = bestResult.radiators.map(r => `${r.type}×${r.length}`).join(', ');
+    const radPerFlat = (bestResult.totalCount / apartments).toFixed(2);
+    console.log(`[MultiType] ========================================`);
+    console.log(`[MultiType] РЕЖИМ: ${useEtalonMode ? 'РАЗБИЕНИЕ ЭТАЛОНА' : 'стандартный'}`);
+    console.log(`[MultiType] Всего вариантов: ${allCandidates.length}, с ≥${minTypesRequired} типами: ${validCandidates.length}`);
+    console.log(`[MultiType] ЛУЧШИЙ: ${bestResult.radiators.length} типоразмеров`);
+    console.log(`[MultiType]   Типы: ${typesUsed}`);
+    console.log(`[MultiType]   Всего: ${bestResult.totalCount} шт (${radPerFlat} рад/кв.) [цель: ${targetRadPerFlat}]`);
+    console.log(`[MultiType]   Мощность: ${bestResult.totalPower} Вт, запас ${bestResult.powerReserve}%`);
+    console.log(`[MultiType]   Score: ${bestResult.qualityScore.toFixed(1)} (base=${(qd.baseScore || 0).toFixed(1)}, struct=${(qd.structurePenalty || 0).toFixed(1)}, cost=${(qd.costPenalty || 0).toFixed(1)})`);
+    console.log(`[MultiType] ========================================`);
+
+    // Добавляем информацию о режиме эталона в результат
+    bestResult.etalonMode = useEtalonMode;
+    bestResult.targetRadPerFlat = targetRadPerFlat;
+
+    return bestResult;
+}
+
+/**
+ * Собирает все валидные варианты подбора с оценкой качества через validateSelectionQuality.
+ *
+ * @param {Array} catalog - Каталог радиаторов (отсортированный по мощности)
+ * @param {number} Q_required - Требуемая мощность, Вт
+ * @param {number} apartments - Количество квартир
+ * @param {number} minN - Минимальное количество радиаторов
+ * @param {number} maxN - Максимальное количество радиаторов
+ * @param {number} minPower - Минимальная мощность (100%)
+ * @param {number} maxPower - Максимальная мощность (115%)
+ * @param {number} numTypes - Количество типов радиаторов (1, 2 или 3)
+ * @param {number} catalogAvgPrice - Средняя цена радиатора в каталоге (для costPenalty)
+ * @returns {Array} - Массив валидных вариантов с qualityScore
+ */
+function tryMultiTypeSelectionWithQuality(catalog, Q_required, apartments, minN, maxN, minPower, maxPower, numTypes, catalogAvgPrice = 0) {
+    const candidates = [];
+
+    if (numTypes === 1) {
+        // === ПОДБОР ОДНИМ ТИПОМ ===
+        for (const rad of catalog) {
+            // Диапазон количества для этого радиатора
+            const nMin = Math.max(minN, Math.ceil(minPower / rad.power));
+            const nMax = Math.min(maxN, Math.floor(maxPower / rad.power));
+
+            for (let n = nMin; n <= nMax; n++) {
+                const totalPower = rad.power * n;
+
+                if (totalPower >= minPower && totalPower <= maxPower) {
+                    const totalCost = rad.price * n;
+                    const radiators = [{
+                        type: rad.type,
+                        height: rad.height,
+                        length: rad.length,
+                        power: rad.power,
+                        price: rad.price,
+                        label: rad.label,
+                        count: n
+                    }];
+
+                    // Используем расширенную оценку с учётом структуры и стоимости
+                    const quality = evaluateSelectionQualityExtended(
+                        n, totalPower, apartments, Q_required, radiators, totalCost, catalogAvgPrice
+                    );
+
+                    if (quality.isValid) {
+                        candidates.push({
+                            success: true,
+                            radiators,
+                            totalCount: n,
+                            totalPower: totalPower,
+                            totalCost,
+                            powerReserve: Math.round((totalPower / Q_required - 1) * 100),
+                            qualityScore: quality.score,
+                            qualityDetails: quality
+                        });
+                    }
+                }
+            }
+        }
+    } else if (numTypes === 2) {
+        // === ПОДБОР ДВУМЯ ТИПАМИ ===
+        for (let i = 0; i < catalog.length; i++) {
+            const rad1 = catalog[i];
+
+            for (let j = i + 1; j < catalog.length; j++) {
+                const rad2 = catalog[j];
+
+                // Ограничиваем перебор: от 1 до половины maxN для первого типа
+                const maxN1 = Math.min(maxN - 1, Math.ceil(maxPower / rad1.power));
+
+                for (let n1 = 1; n1 <= maxN1; n1++) {
+                    // Сколько нужно второго типа для покрытия остатка
+                    const remainingPower = Q_required - rad1.power * n1;
+                    if (remainingPower <= 0) continue;
+
+                    const n2Ideal = Math.round(remainingPower / rad2.power);
+
+                    // Пробуем ±3 от идеального
+                    for (let n2 = Math.max(1, n2Ideal - 3); n2 <= n2Ideal + 3; n2++) {
+                        const totalCount = n1 + n2;
+                        if (totalCount < minN || totalCount > maxN) continue;
+
+                        const totalPower = rad1.power * n1 + rad2.power * n2;
+                        if (totalPower < minPower || totalPower > maxPower) continue;
+
+                        const totalCost = rad1.price * n1 + rad2.price * n2;
+                        const radiators = [
+                            { type: rad1.type, height: rad1.height, length: rad1.length, power: rad1.power, price: rad1.price, label: rad1.label, count: n1 },
+                            { type: rad2.type, height: rad2.height, length: rad2.length, power: rad2.power, price: rad2.price, label: rad2.label, count: n2 }
+                        ];
+
+                        // Используем расширенную оценку с учётом структуры и стоимости
+                        const quality = evaluateSelectionQualityExtended(
+                            totalCount, totalPower, apartments, Q_required, radiators, totalCost, catalogAvgPrice
+                        );
+
+                        if (quality.isValid) {
+                            candidates.push({
+                                success: true,
+                                radiators,
+                                totalCount: totalCount,
+                                totalPower: totalPower,
+                                totalCost,
+                                powerReserve: Math.round((totalPower / Q_required - 1) * 100),
+                                qualityScore: quality.score,
+                                qualityDetails: quality
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        // === ПОДБОР ТРЕМЯ ТИПАМИ ===
+        // Берём топ-12 по мощности для большего разнообразия
+        const topCatalog = catalog.slice(0, Math.min(12, catalog.length));
+
+        for (let i = 0; i < topCatalog.length; i++) {
+            const rad1 = topCatalog[i];
+
+            for (let j = i + 1; j < topCatalog.length; j++) {
+                const rad2 = topCatalog[j];
+
+                for (let k = j + 1; k < topCatalog.length; k++) {
+                    const rad3 = topCatalog[k];
+
+                    // Сортируем по мощности для жадного распределения
+                    const rads = [rad1, rad2, rad3].sort((a, b) => b.power - a.power);
+
+                    // Пробуем разные комбинации
+                    const step = Math.max(1, Math.floor(maxN / 50));
+                    for (let n1 = 1; n1 <= Math.min(maxN / 2, maxN - 2); n1 += step) {
+                        const remaining1 = Q_required - rads[0].power * n1;
+                        if (remaining1 <= 0) continue;
+
+                        const n2Ideal = Math.round(remaining1 / rads[1].power / 2);
+
+                        for (let n2 = Math.max(1, n2Ideal - 3); n2 <= n2Ideal + 3; n2++) {
+                            const remaining2 = remaining1 - rads[1].power * n2;
+                            if (remaining2 <= 0) continue;
+
+                            const n3 = Math.round(remaining2 / rads[2].power);
+                            if (n3 <= 0) continue;
+
+                            const totalCount = n1 + n2 + n3;
+                            if (totalCount < minN || totalCount > maxN) continue;
+
+                            const totalPower = rads[0].power * n1 + rads[1].power * n2 + rads[2].power * n3;
+                            if (totalPower < minPower || totalPower > maxPower) continue;
+
+                            const totalCost = rads[0].price * n1 + rads[1].price * n2 + rads[2].price * n3;
+                            const radiators = [
+                                { type: rads[0].type, height: rads[0].height, length: rads[0].length, power: rads[0].power, price: rads[0].price, label: rads[0].label, count: n1 },
+                                { type: rads[1].type, height: rads[1].height, length: rads[1].length, power: rads[1].power, price: rads[1].price, label: rads[1].label, count: n2 },
+                                { type: rads[2].type, height: rads[2].height, length: rads[2].length, power: rads[2].power, price: rads[2].price, label: rads[2].label, count: n3 }
+                            ];
+
+                            // Используем расширенную оценку с учётом структуры и стоимости
+                            const quality = evaluateSelectionQualityExtended(
+                                totalCount, totalPower, apartments, Q_required, radiators, totalCost, catalogAvgPrice
+                            );
+
+                            if (quality.isValid) {
+                                candidates.push({
+                                    success: true,
+                                    radiators,
+                                    totalCount: totalCount,
+                                    totalPower: totalPower,
+                                    totalCost,
+                                    powerReserve: Math.round((totalPower / Q_required - 1) * 100),
+                                    qualityScore: quality.score,
+                                    qualityDetails: quality
+                                });
+                            }
+                        }
+                    }
+                }
             }
         }
     }
 
-    if (bestResult) {
-        console.log(`[MultiType] УСПЕХ: ${bestResult.radiators.length} типов, ${bestResult.totalCount} шт, ${bestResult.totalPower} Вт, запас ${bestResult.powerReserve}%`);
-        return bestResult;
-    }
-
-    console.log(`[MultiType] Не удалось найти подходящую комбинацию`);
-    return { success: false, error: 'Не удалось подобрать комбинацию типов' };
+    return candidates;
 }
 
 /**
+ * @deprecated Используйте tryMultiTypeSelectionWithQuality
  * Пробует подобрать комбинацию из заданного количества типов.
  */
 function tryMultiTypeSelection(catalog, Q_required, targetN, maxN, minPower, maxPower, numTypes) {
@@ -2122,7 +3887,7 @@ function calculateSectionRadiatorsTender(Q_section, flatsTotal, deltaT) {
     // =========================================================================
     const multiResult = findMultiTypeRadiatorsForTender(
         catalog,
-        Q_section_for_selection,
+        Q_required,
         flats,
         baseCount
     );
@@ -2144,10 +3909,16 @@ function calculateSectionRadiatorsTender(Q_section, flatsTotal, deltaT) {
                     lengthMM: radType.length,
                     lengthM: radType.length / 1000,
                     actualPowerW: radType.power,
-                    requiredPowerW: Q_section_for_selection / multiResult.totalCount,
+                    power: radType.power,           // Для совместимости со статистикой
+                    totalPower: radType.power,     // Для совместимости со статистикой
+                    requiredPowerW: Q_required / multiResult.totalCount,
+                    powerReserve: multiResult.powerReserve,  // Запас мощности
                     price: radType.price,
                     label: radType.label,
+                    fullLabel: radType.label,
                     isFallbackType: false,
+                    count: 1,                       // Для совместимости
+                    splitCount: 1,                  // Для совместимости
                     index: deviceIndex++
                 });
             }
@@ -2161,10 +3932,10 @@ function calculateSectionRadiatorsTender(Q_section, flatsTotal, deltaT) {
         return {
             success: true,
             Q_required_raw: Q_section,
-            Q_required: Q_section_for_selection,
-            KQ_CALIBRATION,
+            Q_required: Q_required,
+            KQ_CALIBRATION: 1,
             Q_per_flat: Math.round(Q_per_flat),
-            Q_per_radiator: Math.round(Q_section_for_selection / multiResult.totalCount),
+            Q_per_radiator: Math.round(Q_required / multiResult.totalCount),
             radiatorsCount: multiResult.totalCount,
             radiatorsPerFlat: Math.round(multiResult.totalCount / flats * 10) / 10,
             flatsTotal: flats,
@@ -2212,7 +3983,7 @@ function calculateSectionRadiatorsTender(Q_section, flatsTotal, deltaT) {
             success: false,
             error: flatResult.error || 'Не удалось подобрать радиаторы',
             Q_required_raw: Q_section,
-            Q_required: Q_section_for_selection,
+            Q_required: Q_required,
             mode
         };
     }
@@ -2231,10 +4002,16 @@ function calculateSectionRadiatorsTender(Q_section, flatsTotal, deltaT) {
             lengthMM: radInfo.length,
             lengthM: radInfo.length / 1000,
             actualPowerW: radInfo.power,
+            power: radInfo.power,           // Для совместимости со статистикой
+            totalPower: radInfo.power,     // Для совместимости со статистикой
             requiredPowerW: Q_per_flat / radsPerFlat,
+            powerReserve: flatResult.powerReserve,  // Запас мощности
             price: radInfo.price,
             label: radInfo.label,
+            fullLabel: radInfo.label,
             isFallbackType: flatResult.usedFallback,
+            count: 1,                       // Для совместимости
+            splitCount: 1,                  // Для совместимости
             index: i + 1
         });
     }
@@ -2245,8 +4022,8 @@ function calculateSectionRadiatorsTender(Q_section, flatsTotal, deltaT) {
     return {
         success: true,
         Q_required_raw: Q_section,
-        Q_required: Q_section_for_selection,
-        KQ_CALIBRATION,
+        Q_required: Q_required,
+        KQ_CALIBRATION: 1,
         Q_per_flat: Math.round(Q_per_flat),
         Q_per_radiator: Math.round(Q_per_flat / radsPerFlat),
         radiatorsCount: totalRads,

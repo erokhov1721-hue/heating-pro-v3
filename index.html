@@ -154,83 +154,6 @@
                                 </div>
                             </details>
 
-                            <!-- Выбор радиатора -->
-                            <details class="accordion accordion-input" open>
-                                <summary class="accordion-header">
-                                    <span class="accordion-icon"></span>
-                                    Выбор радиатора
-                                </summary>
-                                <div class="accordion-content">
-                                    <!-- Переключатель режима подбора -->
-                                    <div class="radiator-mode-switch" style="margin-bottom: 20px;">
-                                        <h4 class="subsection-title" style="margin-top: 0;">Режим подбора радиатора</h4>
-                                        <div class="mode-options">
-                                            <label class="mode-option">
-                                                <input type="radio" name="radiatorMode" id="radiatorModeManual" value="manual" checked>
-                                                <span class="mode-label">
-                                                    <strong>Ручной</strong>
-                                                    <small>Вы выбираете тип и высоту</small>
-                                                </span>
-                                            </label>
-                                            <label class="mode-option">
-                                                <input type="radio" name="radiatorMode" id="radiatorModeAuto" value="auto">
-                                                <span class="mode-label">
-                                                    <strong>Автоматический</strong>
-                                                    <small>Оптимальный подбор для каждой секции</small>
-                                                </span>
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    <!-- Пояснение для авто-режима (скрыто по умолчанию) -->
-                                    <div id="autoModeInfo" class="auto-mode-info" style="display: none;">
-                                        <p>Тип и высота радиатора подбираются автоматически для каждой секции по критерию <strong>минимальной длины</strong> при обеспечении требуемой мощности.</p>
-                                        <p style="margin-top: 8px; font-size: 12px; color: var(--gray-500);">При равной длине предпочтение отдаётся более простым типам (10 → 11 → 21 → 22 → 33).</p>
-                                    </div>
-
-                                    <h4 class="subsection-title">Стальной панельный радиатор</h4>
-                                    <div class="row-2" id="manualRadiatorSelects">
-                                        <div class="input-group">
-                                            <label>Тип радиатора:</label>
-                                            <select id="radiatorType">
-                                                <option value="10">Тип 10 — однорядный без конвектора</option>
-                                                <option value="11">Тип 11 — однорядный с конвектором</option>
-                                                <option value="21">Тип 21 — двухрядный с 1 конвектором</option>
-                                                <option value="22" selected>Тип 22 — двухрядный с 2 конвекторами</option>
-                                                <option value="33">Тип 33 — трехрядный с 3 конвекторами</option>
-                                            </select>
-                                        </div>
-                                        <div class="input-group">
-                                            <label>Высота радиатора, мм:</label>
-                                            <select id="radiatorHeight">
-                                                <option value="300">300 мм</option>
-                                                <option value="500" selected>500 мм</option>
-                                                <option value="600">600 мм</option>
-                                                <option value="900">900 мм</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div class="mop-results" id="radiatorInfo">
-                                        <div class="mop-info">
-                                            <span class="mop-label">Формула длины: L = Q / (q × (ΔT/50)<sup>1.3</sup>), шаг 100 мм</span>
-                                        </div>
-                                        <div class="mop-result-row">
-                                            <span class="mop-label">Удельная теплоотдача q (при ΔT=50K):</span>
-                                            <span class="mop-value" id="nominalSpecificPower">1350 Вт/м</span>
-                                        </div>
-                                        <div class="mop-result-row">
-                                            <span class="mop-label">Скорректированная теплоотдача:</span>
-                                            <span class="mop-value" id="correctedSpecificPower">1445 Вт/м</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="note" style="margin-top: 16px;">
-                                        При длине радиатора более 2500 мм выполняется автоматическое разделение на 2 прибора.
-                                    </div>
-                                </div>
-                            </details>
-
                             <!-- Площади ограждающих конструкций (общий блок на проект) -->
                             <details class="accordion accordion-input" open>
                                 <summary class="accordion-header">
@@ -277,6 +200,91 @@
                                     <p class="note" style="margin-top: 8px;">
                                         <strong>Метод расчёта:</strong> укрупнённая теплотехника по ограждениям. Теплопотери считаются по формуле Q = Σ(U×S) × ΔT × k<sub>запас</sub> и распределяются по секциям пропорционально количеству квартир.
                                     </p>
+                                </div>
+                            </details>
+
+                            <!-- Выбор радиатора -->
+                            <details class="accordion accordion-input" open>
+                                <summary class="accordion-header">
+                                    <span class="accordion-icon"></span>
+                                    Выбор радиатора
+                                </summary>
+                                <div class="accordion-content">
+                                    <!-- Переключатель режима подбора -->
+                                    <div class="radiator-mode-switch" style="margin-bottom: 20px;">
+                                        <h4 class="subsection-title" style="margin-top: 0;">Режим подбора радиатора</h4>
+                                        <div class="mode-options">
+                                            <label class="mode-option">
+                                                <input type="radio" name="radiatorMode" id="radiatorModeManual" value="manual" checked>
+                                                <span class="mode-label">
+                                                    <strong>Ручной</strong>
+                                                    <small>Вы выбираете тип и высоту</small>
+                                                </span>
+                                            </label>
+                                            <label class="mode-option">
+                                                <input type="radio" name="radiatorMode" id="radiatorModeAuto" value="auto">
+                                                <span class="mode-label">
+                                                    <strong>Автоматический</strong>
+                                                    <small>Оптимальный подбор для каждой секции</small>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Пояснение для авто-режима (скрыто по умолчанию) -->
+                                    <div id="autoModeInfo" class="auto-mode-info" style="display: none;">
+                                        <p>Тип и высота радиатора подбираются автоматически для каждой секции по критерию <strong>минимальной длины</strong> при обеспечении требуемой мощности.</p>
+                                        <p style="margin-top: 8px; font-size: 12px; color: var(--gray-500);">При равной длине предпочтение отдаётся более простым типам (10 → 11 → 21 → 22 → 33).</p>
+                                    </div>
+
+                                    <h4 class="subsection-title">Стальной панельный радиатор</h4>
+                                    <div class="row-3" id="manualRadiatorSelects" style="grid-template-columns: 1fr 1fr 1fr;">
+                                        <div class="input-group">
+                                            <label>Тип радиатора:</label>
+                                            <select id="radiatorType">
+                                                <option value="10">Тип 10 — однорядный без конвектора</option>
+                                                <option value="11">Тип 11 — однорядный с конвектором</option>
+                                                <option value="20">Тип 20 — двухрядный без конвектора</option>
+                                                <option value="21">Тип 21 — двухрядный с 1 конвектором</option>
+                                                <option value="22" selected>Тип 22 — двухрядный с 2 конвекторами</option>
+                                                <option value="33">Тип 33 — трехрядный с 3 конвекторами</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Высота радиатора, мм:</label>
+                                            <select id="radiatorHeight">
+                                                <option value="300">300 мм</option>
+                                                <option value="500" selected>500 мм</option>
+                                                <option value="600">600 мм</option>
+                                                <option value="900">900 мм</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Длина радиатора, мм:</label>
+                                            <select id="radiatorLength">
+                                                <option value="auto" selected>Авто (по мощности)</option>
+                                                <!-- Варианты заполняются динамически -->
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mop-results" id="radiatorInfo">
+                                        <div class="mop-info">
+                                            <span class="mop-label">Формула длины: L = Q / (q × (ΔT/50)<sup>1.3</sup>), шаг 100 мм</span>
+                                        </div>
+                                        <div class="mop-result-row">
+                                            <span class="mop-label">Удельная теплоотдача q (при ΔT=50K):</span>
+                                            <span class="mop-value" id="nominalSpecificPower">1350 Вт/м</span>
+                                        </div>
+                                        <div class="mop-result-row">
+                                            <span class="mop-label">Скорректированная теплоотдача:</span>
+                                            <span class="mop-value" id="correctedSpecificPower">1445 Вт/м</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="note" style="margin-top: 16px;">
+                                        При длине радиатора более 2500 мм выполняется автоматическое разделение на 2 прибора.
+                                    </div>
                                 </div>
                             </details>
 
@@ -432,7 +440,7 @@
 </div>
 
 <!-- Подключение скриптов -->
-<script src="heating-calc.js"></script>
-<script src="main.js"></script>
+<script src="heating-calc.js?v=2"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>
